@@ -16,11 +16,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <header className="studio-header">
           <Link className="studio-brand" href="/"><i>JT</i><span>Jopel Taneco</span></Link>
           <nav className="studio-nav" aria-label="Primary navigation">
-            <Link href="/#work">Work</Link>
+            <Link href="/experience">Experience</Link>
+            <Link href="/projects">Projects</Link>
+            <Link href="/concepts">Concepts</Link>
             <Link href="/architecture">Architecture</Link>
-            <Link href="/process">Process</Link>
-            <Link href="/field-notes">Notes</Link>
-            <Link href="/#workbench">Workbench</Link>
+            <Link href="/credentials">Credentials</Link>
           </nav>
           <span className="studio-role">Software Engineering · DevSecOps</span>
         </header>

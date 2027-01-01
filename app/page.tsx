@@ -14,6 +14,10 @@ const work = [
   { number: '02', name: 'Reroute', classification: 'AI PROTOTYPE · FICTIONAL CARRIER', summary: 'Permissioned rebooking with policy gates, human approval, and append-only audit behavior.', stack: 'Python · FastAPI · Pydantic · evaluation suite', href: '/work/reroute' },
   { number: '03', name: 'Production Support Portal', classification: 'EMPLOYER WORK · ANONYMIZED', summary: 'Centralized incident triage across operational tools, with server-rendered deep links and live-health handling.', stack: 'Next.js · .NET 9 · EF Core · SignalR · Azure', href: '/work/support-portal' },
   { number: '04', name: 'NDC Test Setup Studio', classification: 'EMPLOYER WORK · ANONYMIZED', summary: 'Roslyn-powered test catalog and scenario builder for airline-distribution QA teams.', stack: '.NET 10 · Blazor · Roslyn · Azure', href: '/work/ndc-studio' },
+  { number: '05', name: 'Journi', classification: 'PERSONAL PROJECT · NOT DEPLOYED', summary: 'Constraint-aware trip planning with deterministic rules and validated assistant actions.', stack: 'React 19 · TypeScript · Zustand · Leaflet', href: '/work/journi' },
+  { number: '06', name: 'Codebase Onboarding Agent', classification: 'PERSONAL PROJECT · LOCAL-FIRST', summary: 'Cited repository answers, dependency graph, and role-based first-contribution missions.', stack: 'Node.js 22 · TypeScript · SQLite · Zod', href: '/work/codebase-onboarding' },
+  { number: '07', name: 'RAG Documentation Assistant', classification: 'PERSONAL PROJECT · BACKEND COMPLETE', summary: 'Cited document answers or explicit not-found behavior with prompt-injection boundaries.', stack: 'Python · FastAPI · ChromaDB · React', href: '/work/rag-documentation' },
+  { number: '08', name: 'PraxisGraph', classification: 'PERSONAL RESEARCH · PRE-ALPHA', summary: 'Repository evidence modeled separately as fact, inference, and recommendation.', stack: 'Python 3.12 · static analysis · bounded AI synthesis', href: '/work/praxisgraph' },
 ];
 
 export default function Home() {
