@@ -24,6 +24,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm run test --workspace @portfolio/traceforge
       - run: npm run build --workspace @portfolio/traceforge
       - run: npm run test --workspace @portfolio/vulnscope
@@ -40,6 +41,7 @@ jobs:
         shell: pwsh
       - run: Copy-Item apps/polyglot-lab/dist/* public/apps/polyglot-lab/ -Recurse -Force
         shell: pwsh
+      - run: npm run test:e2e
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { binarySearch, bubbleSortSteps, graphTraversal, hashTableBuckets, languages } from '../src/domain';
+import { binarySearch, bubbleSortSteps, escapeHtml, graphTraversal, hashTableBuckets, languages } from '../src/domain';
 
 describe('POLYGLOT LAB domain', () => {
   it('sorts through deterministic steps', () => {
@@ -23,5 +23,9 @@ describe('POLYGLOT LAB domain', () => {
     const blood = languages.find((language) => language.name === 'Blood');
     expect(blood?.status).toContain('Pre-release');
     expect(blood?.execution).toBe('CODE WALKTHROUGH');
+  });
+
+  it('escapes user-entered hash keys', () => {
+    expect(escapeHtml('<svg/onload=alert(1)>')).not.toContain('<svg');
   });
 });

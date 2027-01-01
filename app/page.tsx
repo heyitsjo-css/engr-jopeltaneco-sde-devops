@@ -45,6 +45,56 @@ const systems = [
   },
 ];
 
+const evidence = [
+  { value: '40+', label: 'features, enhancements & defect fixes' },
+  { value: '100%', label: 'coverage on newly created components' },
+  { value: '17 → 0', label: 'open dependency vulnerabilities in scoped first pipeline run' },
+];
+
+const experience = [
+  {
+    period: 'NOV 2024 — PRESENT',
+    role: 'Software Development Engineer',
+    organization: 'Navitaire, an Amadeus Company',
+    detail:
+      'C#/.NET airline distribution services across shopping, booking, order servicing, notifications, resiliency, performance testing, production diagnosis, and technical documentation.',
+  },
+  {
+    period: 'CONCURRENT',
+    role: 'Team Security Champion',
+    organization: 'Secure Development Lifecycle',
+    detail:
+      'SDL compliance, vulnerability remediation, secure logging, dependency security, risk assessment, and a custom Azure DevOps pipeline for 300 projects across 7 solutions.',
+  },
+];
+
+const caseStudies = [
+  {
+    name: 'TRACEFORGE',
+    problem: 'Operational evidence is fragmented across metrics, traces, and logs.',
+    decision: 'A typed browser adapter preserves data provenance and keeps the UI useful without a backend.',
+    proof: 'Interactive metrics, trace waterfall, structured log search, import, and explicit unavailable states.',
+  },
+  {
+    name: 'VULNSCOPE',
+    problem: 'Dependency risk is difficult to interpret without package, severity, and remediation context.',
+    decision: 'Bounded SBOM import, typed package findings, and explicit scan-state semantics.',
+    proof: 'CycloneDX/SPDX parsing, package inventory, finding presentation, remediation guidance, and 5 MB limits.',
+  },
+  {
+    name: 'PIPELINE CONTROL',
+    problem: 'Release engineering evidence is often hidden behind disconnected workflow screens.',
+    decision: 'Public GitHub API integration with explicit live/demo states and stage-level execution context.',
+    proof: 'Workflow runs, jobs, releases, failure details, 12-stage visualization, and rate-limit-safe states.',
+  },
+  {
+    name: 'POLYGLOT LAB',
+    problem: 'Engineering capability is hard to inspect when it is presented only as a technology list.',
+    decision: 'Safe browser algorithms, systems simulations, and explicit execution-method labels.',
+    proof: 'Sorting, binary search, graph traversal, hash distribution, language comparison, and Blood research status.',
+  },
+];
+
 export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#07090f] text-[#f5f7fb]">
@@ -99,6 +149,68 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        <section className="relative z-10 mx-auto w-full max-w-[1440px] border-t border-white/10 py-20">
+          <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+            <div>
+              <span className="text-[10px] font-bold tracking-[0.16em] text-teal-300">
+                PROFESSIONAL EVIDENCE
+              </span>
+              <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+                Engineering with
+                <span className="block text-slate-500">operational context.</span>
+              </h2>
+            </div>
+            <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-3">
+              {evidence.map((item) => (
+                <div key={item.label} className="bg-[#07090f] p-6">
+                  <strong className="block text-3xl font-semibold">{item.value}</strong>
+                  <span className="mt-3 block text-xs leading-6 text-slate-400">{item.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-16 grid gap-10 lg:grid-cols-2">
+            {experience.map((item) => (
+              <article key={item.role} className="border-l border-teal-300/40 pl-6">
+                <span className="text-[9px] tracking-[0.14em] text-slate-500">{item.period}</span>
+                <h3 className="mt-3 text-2xl font-semibold">{item.role}</h3>
+                <p className="mt-1 text-sm text-teal-200">{item.organization}</p>
+                <p className="mt-5 text-sm leading-7 text-slate-400">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="relative z-10 mx-auto w-full max-w-[1440px] border-t border-white/10 py-20">
+          <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <span className="text-[10px] font-bold tracking-[0.16em] text-teal-300">
+                ENGINEERING CASE STUDIES
+              </span>
+              <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+                What the products prove.
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-7 text-slate-400">
+              Each product is independent, documented, tested, and linked to a real application entry
+              point. Evidence and limitations are separated deliberately.
+            </p>
+          </div>
+          <div className="grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">
+            {caseStudies.map((study) => (
+              <article key={study.name} className="bg-[#07090f] p-7">
+                <span className="text-[9px] tracking-[0.14em] text-teal-300">{study.name}</span>
+                <h3 className="mt-4 text-xl font-semibold">Problem</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-400">{study.problem}</p>
+                <h3 className="mt-5 text-xl font-semibold">Engineering decision</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-400">{study.decision}</p>
+                <h3 className="mt-5 text-xl font-semibold">Implemented evidence</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-400">{study.proof}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <footer className="relative z-10 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-slate-500 sm:flex-row sm:justify-between">
           <span>Frontend · Backend · SRE · DevSecOps</span>

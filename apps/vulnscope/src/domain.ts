@@ -1,6 +1,15 @@
 export type Severity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
 export type ScanState = 'SCAN PASSED' | 'FINDINGS DETECTED' | 'SCAN FAILED' | 'SCAN NOT RUN' | 'SCAN DATA UNAVAILABLE';
 
+export function escapeHtml(value: unknown): string {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
 export interface PackageRecord {
   name: string;
   version: string;
@@ -63,6 +72,7 @@ function parsePackages(document: Record<string, unknown>, format: ScanResult['fo
 }
 
 export function parseSbom(text: string): ScanResult {
+  if (text.length > 5 * 1024 * 1024) throw new Error('The SBOM exceeds the 5 MB limit.');
   let document: Record<string, unknown>;
   try {
     document = JSON.parse(text) as Record<string, unknown>;

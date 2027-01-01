@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { demonstrationDataset, fetchPublicRepository, stageDefinitions } from '../src/domain';
+import { demonstrationDataset, escapeHtml, fetchPublicRepository, stageDefinitions } from '../src/domain';
 
 describe('PIPELINE CONTROL domain', () => {
   it('provides twelve ordered pipeline stages', () => {
@@ -26,5 +26,9 @@ describe('PIPELINE CONTROL domain', () => {
 
   it('rejects invalid repository identifiers', async () => {
     await expect(fetchPublicRepository('../../bad', 'repo')).rejects.toThrow();
+  });
+
+  it('escapes API-derived run and release fields', () => {
+    expect(escapeHtml('<script>alert(1)</script>')).not.toContain('<script>');
   });
 });

@@ -1,5 +1,5 @@
 import './styles.css';
-import { demonstrationScan, filterPackages, parseSbom, summarizeFindings, type ScanResult } from './domain';
+import { demonstrationScan, escapeHtml, filterPackages, parseSbom, summarizeFindings, type ScanResult } from './domain';
 
 let result: ScanResult = demonstrationScan;
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -36,21 +36,26 @@ function render() {
 function renderPackages() {
   const query = (document.querySelector<HTMLInputElement>('#package-search')!.value);
   const packages = filterPackages(result.packages, query);
-  document.querySelector('#package-list')!.innerHTML = packages.map((pkg) => `<div class="record"><span>${pkg.ecosystem}</span><strong>${pkg.name}</strong><b>${pkg.version}</b><em>${pkg.direct ? 'direct' : 'transitive'}</em></div>`).join('') || '<p class="empty">No packages match.</p>';
+  document.querySelector('#package-list')!.innerHTML = packages.map((pkg) => `<div class="record"><span>${escapeHtml(pkg.ecosystem)}</span><strong>${escapeHtml(pkg.name)}</strong><b>${escapeHtml(pkg.version)}</b><em>${pkg.direct ? 'direct' : 'transitive'}</em></div>`).join('') || '<p class="empty">No packages match.</p>';
 }
 
 function renderFindings() {
-  document.querySelector('#finding-list')!.innerHTML = result.findings.map((finding) => `<article class="finding"><div><span class="${finding.severity.toLowerCase()}">${finding.severity}</span><strong>${finding.id}</strong><b>${finding.package}@${finding.installedVersion}</b></div><p>Affected ${finding.affected}${finding.fixedVersion ? ` · Fixed in ${finding.fixedVersion}` : ''}</p><small>${finding.advisory}</small></article>`).join('') || '<p class="empty">No findings available. This does not mean the scan passed.</p>';
+  document.querySelector('#finding-list')!.innerHTML = result.findings.map((finding) => `<article class="finding"><div><span class="${finding.severity.toLowerCase()}">${escapeHtml(finding.severity)}</span><strong>${escapeHtml(finding.id)}</strong><b>${escapeHtml(finding.package)}@${escapeHtml(finding.installedVersion)}</b></div><p>Affected ${escapeHtml(finding.affected)}${finding.fixedVersion ? ` · Fixed in ${escapeHtml(finding.fixedVersion)}` : ''}</p><small>${escapeHtml(finding.advisory)}</small></article>`).join('') || '<p class="empty">No findings available. This does not mean the scan passed.</p>';
 }
 
 function renderRemediation() {
-  document.querySelector('#remediation-list')!.innerHTML = result.findings.filter((finding) => finding.fixedVersion).map((finding) => `<div><strong>${finding.package}</strong><p>Verify ${finding.fixedVersion} against compatibility evidence before upgrading. ${finding.status === 'MITIGATED' ? 'Current status: mitigated.' : 'Current status: open.'}</p><em>${finding.source} · ${finding.id}</em></div>`).join('') || '<p class="empty">No verified fixed version is available.</p>';
+  document.querySelector('#remediation-list')!.innerHTML = result.findings.filter((finding) => finding.fixedVersion).map((finding) => `<div><strong>${escapeHtml(finding.package)}</strong><p>Verify ${escapeHtml(finding.fixedVersion)} against compatibility evidence before upgrading. ${finding.status === 'MITIGATED' ? 'Current status: mitigated.' : 'Current status: open.'}</p><em>${escapeHtml(finding.source)} · ${escapeHtml(finding.id)}</em></div>`).join('') || '<p class="empty">No verified fixed version is available.</p>';
 }
 
 document.querySelector<HTMLInputElement>('#package-search')!.addEventListener('input', renderPackages);
 document.querySelector<HTMLInputElement>('#sbom')!.addEventListener('change', async (event) => {
   const file = (event.target as HTMLInputElement).files?.[0];
   if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    result = { state: 'SCAN FAILED', format: 'DEMONSTRATION', packages: [], findings: [], provenance: 'The SBOM exceeds the 5 MB limit.' };
+    render();
+    return;
+  }
   try {
     result = parseSbom(await file.text());
     render();

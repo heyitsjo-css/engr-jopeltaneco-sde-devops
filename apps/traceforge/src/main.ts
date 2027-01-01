@@ -1,5 +1,5 @@
 import './styles.css';
-import { demoDataset, filterLogs, filterMetrics, filterTraces, parseImportedTelemetry, type TelemetryDataset } from './domain';
+import { demoDataset, escapeHtml, filterLogs, filterMetrics, filterTraces, parseImportedTelemetry, type TelemetryDataset } from './domain';
 
 let dataset: TelemetryDataset = demoDataset;
 let selectedRange: '1h' | '24h' | '7d' = '24h';
@@ -69,14 +69,14 @@ function renderMetrics() {
   document.querySelector('#p95')!.textContent = `${latest.p95} ms`;
   document.querySelector('#metric-context')!.textContent = `${selectedRange.toUpperCase()} / ${selectedService.toUpperCase()}`;
   const chart = document.querySelector('#chart')!;
-  chart.innerHTML = points.map((point) => `<i style="height:${Math.max(8, point.p95 / 3.5)}%" title="${point.timestamp}: ${point.p95} ms"></i>`).join('');
+  chart.innerHTML = points.map((point) => `<i style="height:${Math.max(8, point.p95 / 3.5)}%" title="${escapeHtml(point.timestamp)}: ${escapeHtml(point.p95)} ms"></i>`).join('');
 }
 
 function renderTraces() {
   const query = (document.querySelector<HTMLInputElement>('#trace-search')!.value);
   const traces = filterTraces(dataset.traces, query);
   const list = document.querySelector('#trace-list')!;
-  list.innerHTML = traces.map((trace) => `<button data-trace="${trace.id}" class="${trace.id === selectedTraceId ? 'selected' : ''}"><span>${trace.id}</span><b>${trace.operation}</b><em>${trace.duration} ms</em><i class="${trace.status}">${trace.status}</i></button>`).join('');
+  list.innerHTML = traces.map((trace) => `<button data-trace="${escapeHtml(trace.id)}" class="${trace.id === selectedTraceId ? 'selected' : ''}"><span>${escapeHtml(trace.id)}</span><b>${escapeHtml(trace.operation)}</b><em>${escapeHtml(trace.duration)} ms</em><i class="${trace.status === 'error' ? 'error' : 'ok'}">${escapeHtml(trace.status)}</i></button>`).join('');
   list.querySelectorAll('[data-trace]').forEach((button) => button.addEventListener('click', () => {
     selectedTraceId = (button as HTMLElement).dataset.trace!;
     renderTraces();
@@ -88,14 +88,14 @@ function renderTraces() {
     return;
   }
   const width = Math.max(...trace.spans.map((span) => span.offset + span.duration));
-  detail.innerHTML = `<h3>${trace.operation}</h3><div class="waterfall">${trace.spans.map((span) => `<div><span>${span.service} / ${span.name}</span><i style="left:${span.offset / width * 100}%;width:${span.duration / width * 100}%"><b>${span.duration} ms</b></i></div>`).join('')}</div>`;
+  detail.innerHTML = `<h3>${escapeHtml(trace.operation)}</h3><div class="waterfall">${trace.spans.map((span) => `<div><span>${escapeHtml(span.service)} / ${escapeHtml(span.name)}</span><i style="left:${span.offset / width * 100}%;width:${span.duration / width * 100}%"><b>${escapeHtml(span.duration)} ms</b></i></div>`).join('')}</div>`;
 }
 
 function renderLogs() {
   const severity = (document.querySelector<HTMLSelectElement>('#severity')!.value);
   const query = (document.querySelector<HTMLInputElement>('#log-search')!.value);
   const logs = filterLogs(dataset.logs, severity, query);
-  document.querySelector('#log-list')!.innerHTML = logs.map((log) => `<article><span class="${log.severity.toLowerCase()}">${log.severity}</span><time>${log.timestamp}</time><code>${log.traceId}</code><p>${log.message}</p><details><summary>JSON attributes</summary><pre>${JSON.stringify(log.attributes, null, 2)}</pre></details></article>`).join('') || '<p class="empty">No logs match the current filters.</p>';
+  document.querySelector('#log-list')!.innerHTML = logs.map((log) => `<article><span class="${log.severity === 'ERROR' ? 'error' : log.severity === 'WARN' ? 'warn' : 'info'}">${escapeHtml(log.severity)}</span><time>${escapeHtml(log.timestamp)}</time><code>${escapeHtml(log.traceId)}</code><p>${escapeHtml(log.message)}</p><details><summary>JSON attributes</summary><pre>${escapeHtml(JSON.stringify(log.attributes, null, 2))}</pre></details></article>`).join('') || '<p class="empty">No logs match the current filters.</p>';
 }
 
 document.querySelector<HTMLSelectElement>('#range')!.addEventListener('change', (event) => {
@@ -112,6 +112,11 @@ document.querySelector<HTMLInputElement>('#log-search')!.addEventListener('input
 document.querySelector<HTMLInputElement>('#import')!.addEventListener('change', async (event) => {
   const file = (event.target as HTMLInputElement).files?.[0];
   if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    document.querySelector('#data-state')!.textContent = 'DATA SOURCE UNAVAILABLE';
+    alert('Imported telemetry exceeds the 5 MB limit.');
+    return;
+  }
   try {
     const parsed = parseImportedTelemetry(JSON.parse(await file.text()));
     dataset = parsed;

@@ -1,5 +1,14 @@
 export type DataState = 'DEMONSTRATION DATA' | 'IMPORTED DATA' | 'CONNECTED LIVE DATA' | 'NOT CONFIGURED' | 'UNKNOWN' | 'DATA SOURCE UNAVAILABLE';
 
+export function escapeHtml(value: unknown): string {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
 export interface MetricPoint {
   timestamp: string;
   cpu: number;
@@ -119,6 +128,7 @@ export function filterLogs(logs: LogEntry[], severity: string, query: string): L
 export function parseImportedTelemetry(value: unknown): TelemetryDataset {
   if (!value || typeof value !== 'object') throw new Error('The imported dataset must be a JSON object.');
   const dataset = value as Partial<TelemetryDataset>;
+  if (JSON.stringify(value).length > 5 * 1024 * 1024) throw new Error('Imported telemetry exceeds the 5 MB limit.');
   if (!Array.isArray(dataset.metrics) || !Array.isArray(dataset.traces) || !Array.isArray(dataset.logs)) {
     throw new Error('The dataset must contain metrics, traces, and logs arrays.');
   }

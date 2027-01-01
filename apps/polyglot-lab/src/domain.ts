@@ -1,5 +1,14 @@
 export type ExecutionMethod = 'REAL BROWSER EXECUTION' | 'PRECOMPILED DEMONSTRATION' | 'CODE WALKTHROUGH' | 'SIMULATED VISUALIZATION' | 'NOT SUPPORTED';
 
+export function escapeHtml(value: unknown): string {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
 export interface LanguageRecord {
   name: string;
   role: string;

@@ -1,8 +1,16 @@
 import './styles.css';
-import { demonstrationDataset, fetchPublicRepository, stageDefinitions, type PipelineDataset } from './domain';
+import { demonstrationDataset, escapeHtml, fetchPublicRepository, stageDefinitions, type PipelineDataset } from './domain';
 
 let dataset: PipelineDataset = demonstrationDataset;
 let selectedStage = 0;
+function safeExternalUrl(value: string): string {
+  try {
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) ? escapeHtml(url.href) : '#';
+  } catch {
+    return '#';
+  }
+}
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
   <div class="shell"><aside><a class="brand" href="../../index.html"><i>PC</i><span>PIPELINE CONTROL</span></a><nav><a class="active" href="#pipeline">Pipeline</a><a href="#runs">Workflow runs</a><a href="#releases">Releases</a><a href="#gates">Quality gates</a></nav><div class="source"><span>DATA SOURCE</span><strong id="data-state">DEMONSTRATION DATA</strong><p id="data-detail">Synthetic pipeline and release records.</p></div></aside>
@@ -37,11 +45,11 @@ function renderPipeline() {
 }
 
 function renderRuns() {
-  document.querySelector('#run-list')!.innerHTML = dataset.runs.map((run) => `<article><div><span>${run.branch} · ${run.sha}</span><strong>${run.name}</strong><em class="${run.conclusion}">${run.conclusion.toUpperCase()}</em></div><p>${run.event} · ${run.createdAt || 'UNKNOWN'} · ${run.jobs.length} jobs</p><a href="${run.htmlUrl}" target="_blank" rel="noreferrer">Open GitHub run ↗</a></article>`).join('') || '<p class="empty">No workflow runs are available.</p>';
+  document.querySelector('#run-list')!.innerHTML = dataset.runs.map((run) => `<article><div><span>${escapeHtml(run.branch)} · ${escapeHtml(run.sha)}</span><strong>${escapeHtml(run.name)}</strong><em class="${run.conclusion === 'failure' ? 'failure' : run.conclusion === 'success' ? 'success' : ''}">${escapeHtml(run.conclusion.toUpperCase())}</em></div><p>${escapeHtml(run.event)} · ${escapeHtml(run.createdAt || 'UNKNOWN')} · ${run.jobs.length} jobs</p><a href="${safeExternalUrl(run.htmlUrl)}" target="_blank" rel="noreferrer">Open GitHub run ↗</a></article>`).join('') || '<p class="empty">No workflow runs are available.</p>';
 }
 
 function renderReleases() {
-  document.querySelector('#release-list')!.innerHTML = dataset.releases.map((release) => `<article><span>${release.publishedAt || 'UNKNOWN DATE'}</span><strong>${release.tag} · ${release.name}</strong><p>Commit: ${release.commit}</p><a href="${release.url}" target="_blank" rel="noreferrer">View release ↗</a></article>`).join('') || '<p class="empty">No releases are available.</p>';
+  document.querySelector('#release-list')!.innerHTML = dataset.releases.map((release) => `<article><span>${escapeHtml(release.publishedAt || 'UNKNOWN DATE')}</span><strong>${escapeHtml(release.tag)} · ${escapeHtml(release.name)}</strong><p>Commit: ${escapeHtml(release.commit)}</p><a href="${safeExternalUrl(release.url)}" target="_blank" rel="noreferrer">View release ↗</a></article>`).join('') || '<p class="empty">No releases are available.</p>';
 }
 
 function renderDataset() {

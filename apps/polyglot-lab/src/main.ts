@@ -1,5 +1,5 @@
 import './styles.css';
-import { binarySearch, bubbleSortSteps, graphTraversal, hashTableBuckets, languages } from './domain';
+import { binarySearch, bubbleSortSteps, escapeHtml, graphTraversal, hashTableBuckets, languages } from './domain';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
@@ -57,7 +57,7 @@ document.querySelector('#graph-run')!.addEventListener('click', () => {
 document.querySelector('#hash-run')!.addEventListener('click', () => {
   const keys = (document.querySelector<HTMLInputElement>('#hash-input')!.value).split(',').map((key) => key.trim()).filter(Boolean);
   const buckets = hashTableBuckets(keys);
-  document.querySelector('#hash-output')!.innerHTML = keys.map((key, index) => `<div><strong>${key}</strong><span>bucket ${buckets[index]}</span></div>`).join('');
+  document.querySelector('#hash-output')!.innerHTML = keys.map((key, index) => `<div><strong>${escapeHtml(key)}</strong><span>bucket ${escapeHtml(buckets[index])}</span></div>`).join('');
 });
 
-document.querySelector('#language-list')!.innerHTML = languages.map((language) => `<article><div><strong>${language.name}</strong><span>${language.role}</span></div><dl><dt>TYPE SYSTEM</dt><dd>${language.typeSystem}</dd><dt>MEMORY</dt><dd>${language.memory}</dd><dt>EXECUTION</dt><dd>${language.execution}</dd><dt>STATUS</dt><dd>${language.status}</dd></dl><a href="${language.source}" target="_blank" rel="noreferrer">Official source ↗</a></article>`).join('');
+document.querySelector('#language-list')!.innerHTML = languages.map((language) => `<article><div><strong>${escapeHtml(language.name)}</strong><span>${escapeHtml(language.role)}</span></div><dl><dt>TYPE SYSTEM</dt><dd>${escapeHtml(language.typeSystem)}</dd><dt>MEMORY</dt><dd>${escapeHtml(language.memory)}</dd><dt>EXECUTION</dt><dd>${escapeHtml(language.execution)}</dd><dt>STATUS</dt><dd>${escapeHtml(language.status)}</dd></dl><a href="${escapeHtml(language.source)}" target="_blank" rel="noreferrer">Official source ↗</a></article>`).join('');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { demonstrationScan, filterPackages, parseSbom, summarizeFindings } from '../src/domain';
+import { demonstrationScan, escapeHtml, filterPackages, parseSbom, summarizeFindings } from '../src/domain';
 
 describe('VULNSCOPE domain', () => {
   it('summarizes demonstration findings by severity', () => {
@@ -23,5 +23,9 @@ describe('VULNSCOPE domain', () => {
 
   it('rejects unsupported documents', () => {
     expect(() => parseSbom('{}')).toThrow();
+  });
+
+  it('escapes package and advisory output', () => {
+    expect(escapeHtml('<img src=x onerror=alert(1)>')).not.toContain('<');
   });
 });

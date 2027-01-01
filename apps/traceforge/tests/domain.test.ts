@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { demoDataset, filterLogs, filterMetrics, filterTraces, parseImportedTelemetry } from '../src/domain';
+import { demoDataset, escapeHtml, filterLogs, filterMetrics, filterTraces, parseImportedTelemetry } from '../src/domain';
 
 describe('TRACEFORGE domain', () => {
   it('filters metrics by range and service', () => {
@@ -22,5 +22,9 @@ describe('TRACEFORGE domain', () => {
 
   it('rejects incomplete imported datasets', () => {
     expect(() => parseImportedTelemetry({ metrics: [] })).toThrow();
+  });
+
+  it('escapes imported output before DOM rendering', () => {
+    expect(escapeHtml('<script>alert(1)</script>')).toBe('&lt;script&gt;alert(1)&lt;/script&gt;');
   });
 });
