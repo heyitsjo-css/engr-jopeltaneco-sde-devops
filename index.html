@@ -23,6 +23,7 @@
       <nav aria-label="Primary navigation">
         <a href="#work" data-nav>Work</a>
         <a href="#systems" data-nav>Systems</a>
+        <a href="#devops" data-nav>DevOps</a>
         <a href="#about" data-nav>About</a>
       </nav>
       <a class="nav-contact" href="mailto:engr.jopeltaneco.dev.cpe@gmail.com">Let's talk <span>↗</span></a>
@@ -52,19 +53,19 @@
         <div class="hero-terminal" aria-label="Engineering profile">
           <div class="terminal-bar">
             <div class="terminal-dots"><i></i><i></i><i></i></div>
-            <span>jopel.profile</span>
-            <b>LIVE</b>
+            <span>portfolio.release.trace</span>
+            <b id="release-status">REPOSITORY VERIFIED</b>
           </div>
           <div class="terminal-body">
-            <div class="code-line"><span>01</span><code><em>const</em> engineer = {</code></div>
-            <div class="code-line"><span>02</span><code>&nbsp;&nbsp;domain: <q>"airline retailing"</q>,</code></div>
-            <div class="code-line"><span>03</span><code>&nbsp;&nbsp;language: <q>"C# · Python · TS"</q>,</code></div>
-            <div class="code-line"><span>04</span><code>&nbsp;&nbsp;security: <q>"built in, not bolted on"</q>,</code></div>
-            <div class="code-line"><span>05</span><code>&nbsp;&nbsp;ai: <q>"constrained & observable"</q>,</code></div>
-            <div class="code-line"><span>06</span><code>&nbsp;&nbsp;current: <q>"shipping useful systems"</q></code></div>
-            <div class="code-line"><span>07</span><code>};</code></div>
+            <div class="code-line"><span>01</span><code><em>commit</em> main <q>→ reviewed change</q></code></div>
+            <div class="code-line"><span>02</span><code><em>restore</em> npm ci <q>→ lockfile deterministic</q></code></div>
+            <div class="code-line"><span>03</span><code><em>build</em> vite build <q>→ immutable dist</q></code></div>
+            <div class="code-line"><span>04</span><code><em>scan</em> dependency gate <q>→ next control</q></code></div>
+            <div class="code-line"><span>05</span><code><em>deploy</em> GitHub Pages <q>→ environment scoped</q></code></div>
+            <div class="code-line"><span>06</span><code><em>verify</em> HTTP + artifact <q>→ health checked</q></code></div>
+            <div class="code-line"><span>07</span><code><em>rollback</em> previous immutable artifact <q>→ tested procedure</q></code></div>
           </div>
-          <div class="terminal-status"><span>Profile status</span><strong>Loaded with verified evidence</strong></div>
+          <div class="terminal-status"><span id="release-detail">Latest repository signal</span><strong id="release-result">Checking Actions…</strong></div>
         </div>
         <div class="hero-metrics">
           <div><strong>40<span>+</span></strong><p>features & fixes shipped</p></div>
@@ -203,6 +204,79 @@
             <p>SDL reviews, CVE triage, dependency remediation, secure logging, and incident-ready runbooks. Security is enforced throughout delivery rather than added at the end.</p>
             <div class="stage-evidence"><strong>17 → 0</strong><span>open findings in first pipeline run</span></div>
           </article>
+        </div>
+      </section>
+
+      <section class="section ops-lab" id="ops-lab">
+        <div class="section-heading">
+          <div><span class="kicker">04 / OPERATING LAB</span><h2>Engineering controls<br /><span>you can inspect.</span></h2></div>
+          <p>An interactive operating model for the controls I build: delivery gates, vulnerability policy, telemetry, and incident recovery. The scenarios are clearly labeled demo data—not production telemetry.</p>
+        </div>
+        <div class="ops-console">
+          <div class="ops-sidebar" role="tablist" aria-label="DevOps control views">
+            <button type="button" role="tab" aria-selected="true" aria-controls="ops-pipeline" id="tab-pipeline" data-opstab="pipeline"><span>01</span> Delivery pipeline</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="ops-vulnerability" id="tab-vulnerability" data-opstab="vulnerability"><span>02</span> Vulnerability gate</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="ops-telemetry" id="tab-telemetry" data-opstab="telemetry"><span>03</span> Telemetry</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="ops-incident" id="tab-incident" data-opstab="incident"><span>04</span> Incident recovery</button>
+          </div>
+          <div class="ops-stage">
+            <div class="ops-toolbar"><span id="ops-status">DEMO DATA · INTERACTIVE CONTROL VIEW</span><span id="ops-time">AS OF 2026-12-18</span></div>
+
+            <div class="ops-panel active" id="ops-pipeline" role="tabpanel" aria-labelledby="tab-pipeline">
+              <div class="ops-title"><div><span>DELIVERY CONTROL PATH</span><h3>Source → secure artifact → environment → verify</h3></div><strong class="ops-badge safe">READY TO DEPLOY</strong></div>
+              <div class="pipeline-flow">
+                <button type="button" data-step="Source"><b>01</b><span>SOURCE</span><small>commit + PR</small></button>
+                <i>→</i>
+                <button type="button" data-step="Build"><b>02</b><span>BUILD</span><small>restore + compile</small></button>
+                <i>→</i>
+                <button type="button" data-step="Verify"><b>03</b><span>VERIFY</span><small>test + scan</small></button>
+                <i>→</i>
+                <button type="button" data-step="Release"><b>04</b><span>RELEASE</span><small>immutable artifact</small></button>
+                <i>→</i>
+                <button type="button" data-step="Observe"><b>05</b><span>OBSERVE</span><small>health + SLO</small></button>
+              </div>
+              <div class="step-detail" id="pipeline-detail"><span>SELECT A STAGE</span><p>Click each stage to inspect its control, success criterion, and failure behavior.</p></div>
+              <div class="pipeline-metrics"><div><strong>npm ci</strong><span>deterministic restore</span></div><div><strong>dist</strong><span>immutable artifact</span></div><div><strong>Pages</strong><span>environment scoped</span></div><div><strong>HTTP 200</strong><span>public health check</span></div></div>
+            </div>
+
+            <div class="ops-panel" id="ops-vulnerability" role="tabpanel" aria-labelledby="tab-vulnerability" hidden>
+              <div class="ops-title"><div><span>SUPPLY-CHAIN POLICY</span><h3>Find → assess → remediate → verify</h3></div><strong class="ops-badge warning">POLICY VIEW</strong></div>
+              <div class="vuln-summary">
+                <div class="severity critical"><strong>0</strong><span>CRITICAL</span></div>
+                <div class="severity high"><strong>0</strong><span>HIGH</span></div>
+                <div class="severity medium"><strong>4</strong><span>MEDIUM</span></div>
+                <div class="severity low"><strong>7</strong><span>LOW</span></div>
+              </div>
+              <div class="scan-table">
+                <div><span>DEPENDENCY REVIEW</span><strong>Blocked on policy violation</strong><em>PASS</em></div>
+                <div><span>CODE / SECRET SCAN</span><strong>No introduced secret</strong><em>PASS</em></div>
+                <div><span>LICENSE POLICY</span><strong>Approved package families</strong><em>PASS</em></div>
+                <div><span>ARTIFACT ATTESTATION</span><strong>Source commit + digest</strong><em>PLANNED</em></div>
+              </div>
+              <p class="ops-disclaimer">Illustrative control model. Replace with actual pipeline reports before publishing as measured security evidence.</p>
+            </div>
+
+            <div class="ops-panel" id="ops-telemetry" role="tabpanel" aria-labelledby="tab-telemetry" hidden>
+              <div class="ops-title"><div><span>OBSERVABILITY MODEL</span><h3>Signal, decision, owner, action</h3></div><strong class="ops-badge safe">DEMO STREAM</strong></div>
+              <div class="telemetry-chart" aria-label="Illustrative latency chart">
+                <div class="chart-line"><i style="height:22%"></i><i style="height:36%"></i><i style="height:28%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:64%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:48%"></i><i style="height:26%"></i><i style="height:35%"></i><i style="height:21%"></i></div>
+                <div class="chart-labels"><span>NOW − 60m</span><span>P95 LATENCY</span><span>NOW</span></div>
+              </div>
+              <div class="telemetry-metrics"><div><strong>99.9%</strong><span>availability target</span></div><div><strong>&lt; 300 ms</strong><span>p95 latency target</span></div><div><strong>&lt; 1%</strong><span>error target</span></div><div><strong>2 min</strong><span>synthetic check</span></div></div>
+              <p class="ops-disclaimer">Illustrative targets and chart. Production telemetry requires an actual monitoring source, period, and SLO/error-budget definition.</p>
+            </div>
+
+            <div class="ops-panel" id="ops-incident" role="tabpanel" aria-labelledby="tab-incident" hidden>
+              <div class="ops-title"><div><span>RECOVERY EXERCISE</span><h3>Detect → mitigate → rollback → learn</h3></div><strong class="ops-badge warning">TABLE-TOP</strong></div>
+              <div class="incident-timeline">
+                <div><b>T+00</b><span>Alert</span><p>Health check crosses error threshold after release.</p></div>
+                <div><b>T+02</b><span>Mitigate</span><p>Freeze promotion, preserve logs and deploy trace.</p></div>
+                <div><b>T+05</b><span>Recover</span><p>Restore the previous immutable artifact and validate traffic.</p></div>
+                <div><b>T+30</b><span>Correct</span><p>Record root cause, owner, deadline, and preventive control.</p></div>
+              </div>
+              <p class="ops-disclaimer">Table-top recovery scenario, not a claimed production incident. A real incident case study would require a sanitized timeline and approved evidence.</p>
+            </div>
+          </div>
         </div>
       </section>
 

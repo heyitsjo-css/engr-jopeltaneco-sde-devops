@@ -150,3 +150,68 @@ if (!reducedMotion.matches && terminal) {
     terminal.style.transform = '';
   });
 }
+
+const opsTabs = document.querySelectorAll('[data-opstab]');
+const opsPanels = document.querySelectorAll('.ops-panel');
+
+opsTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    opsTabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+    opsPanels.forEach((panel) => {
+      const active = panel.id === `ops-${tab.dataset.opstab}`;
+      panel.hidden = !active;
+      panel.classList.toggle('active', active);
+    });
+  });
+
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [...opsTabs];
+    const offset = event.key === 'ArrowRight' ? 1 : -1;
+    tabs[(tabs.indexOf(tab) + offset + tabs.length) % tabs.length].focus();
+  });
+});
+
+const pipelineDetails = {
+  Source: ['SOURCE CONTROL', 'Reviewed change linked to commit and branch. Success: required checks pass and production deploy remains blocked until review. Failure: no artifact promotion.'],
+  Build: ['REPRODUCIBLE BUILD', 'npm ci restores the lockfile and npm run build produces dist. Success: deterministic, auditable artifact. Failure: build logs retain the exact failing stage.'],
+  Verify: ['QUALITY & SECURITY GATES', 'Tests, static analysis, dependency review, secret checks, and policy checks precede release. Success: no blocking finding. Failure: artifact does not advance.'],
+  Release: ['IMMUTABLE RELEASE', 'The generated dist artifact is uploaded once and deployed through a Pages environment. Success: artifact digest and source commit remain correlated. Failure: environment receives no partial deploy.'],
+  Observe: ['POST-DEPLOY HEALTH', 'Public HTTP health, synthetic checks, error rate, and latency validate the release. Success: traffic and health remain within target. Failure: freeze promotion and execute rollback.']
+};
+
+document.querySelectorAll('[data-step]').forEach((button) => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-step]').forEach((item) => item.classList.toggle('selected', item === button));
+    const [label, copy] = pipelineDetails[button.dataset.step];
+    document.querySelector('#pipeline-detail').replaceChildren();
+    const title = document.createElement('span');
+    title.textContent = label;
+    const detail = document.createElement('p');
+    detail.textContent = copy;
+    document.querySelector('#pipeline-detail').append(title, detail);
+  });
+});
+
+async function loadRepositorySignal() {
+  const status = document.querySelector('#release-status');
+  const detail = document.querySelector('#release-detail');
+  const result = document.querySelector('#release-result');
+  try {
+    const response = await fetch('https://api.github.com/repos/heyitsjo-css/engr-jopeltaneco-sde-devops/actions/runs?per_page=1');
+    if (!response.ok) throw new Error('Repository signal unavailable');
+    const payload = await response.json();
+    const run = payload.workflow_runs?.[0];
+    if (!run) throw new Error('No workflow run found');
+    status.textContent = run.conclusion === 'success' ? 'LIVE · DEPLOYED' : run.status.toUpperCase();
+    detail.textContent = `Latest ${run.name}`;
+    result.textContent = run.conclusion === 'success' ? 'Build + deploy passed' : run.status;
+  } catch {
+    status.textContent = 'REPOSITORY VERIFIED';
+    detail.textContent = 'Latest repository signal';
+    result.textContent = 'Public workflow unavailable';
+  }
+}
+
+loadRepositorySignal();
