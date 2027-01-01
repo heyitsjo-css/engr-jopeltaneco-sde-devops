@@ -23,13 +23,23 @@ const systems = [
   {
     label: 'CI/CD',
     detail: 'Build, verify, release',
-    href: './apps/telemetry.html',
+    href: './apps/pipeline-control/',
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="5" cy="12" r="2" />
         <circle cx="19" cy="5" r="2" />
         <circle cx="19" cy="19" r="2" />
         <path d="M7 12h4c4 0 4-7 6-7M7 12h4c4 0 4 7 6 7" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Polyglot Lab',
+    detail: 'Algorithms, systems, runtimes',
+    href: './apps/polyglot-lab/',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
       </svg>
     ),
   },
@@ -69,7 +79,7 @@ export default function Home() {
               boundaries and measurable outcomes.
             </p>
 
-            <div className="mt-12 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="mt-12 grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {systems.map((system) => (
                 <a
                   key={system.label}

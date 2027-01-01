@@ -28,9 +28,17 @@ jobs:
       - run: npm run build --workspace @portfolio/traceforge
       - run: npm run test --workspace @portfolio/vulnscope
       - run: npm run build --workspace @portfolio/vulnscope
+      - run: npm run test --workspace @portfolio/pipeline-control
+      - run: npm run build --workspace @portfolio/pipeline-control
+      - run: npm run test --workspace @portfolio/polyglot-lab
+      - run: npm run build --workspace @portfolio/polyglot-lab
       - run: Copy-Item apps/traceforge/dist/* public/apps/traceforge/ -Recurse -Force
         shell: pwsh
       - run: Copy-Item apps/vulnscope/dist/* public/apps/vulnscope/ -Recurse -Force
+        shell: pwsh
+      - run: Copy-Item apps/pipeline-control/dist/* public/apps/pipeline-control/ -Recurse -Force
+        shell: pwsh
+      - run: Copy-Item apps/polyglot-lab/dist/* public/apps/polyglot-lab/ -Recurse -Force
         shell: pwsh
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

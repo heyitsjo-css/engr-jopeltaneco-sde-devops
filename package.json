@@ -13,7 +13,9 @@
   },
   "workspaces": [
     "apps/traceforge",
-    "apps/vulnscope"
+    "apps/vulnscope",
+    "apps/pipeline-control",
+    "apps/polyglot-lab"
   ],
   "dependencies": {
     "next": "^16.5.3",

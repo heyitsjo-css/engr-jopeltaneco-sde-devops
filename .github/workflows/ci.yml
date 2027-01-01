@@ -21,4 +21,8 @@ jobs:
       - run: npm run build --workspace @portfolio/traceforge
       - run: npm run test --workspace @portfolio/vulnscope
       - run: npm run build --workspace @portfolio/vulnscope
+      - run: npm run test --workspace @portfolio/pipeline-control
+      - run: npm run build --workspace @portfolio/pipeline-control
+      - run: npm run test --workspace @portfolio/polyglot-lab
+      - run: npm run build --workspace @portfolio/polyglot-lab
       - run: npm run build
