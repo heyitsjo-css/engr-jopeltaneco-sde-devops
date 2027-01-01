@@ -1,10 +1,12 @@
 import Link from 'next/link';
 
+const appBase = '/engr-jopeltaneco-sde-devops';
+
 const systems = [
-  { code: '01', label: 'TRACEFORGE', type: 'Observability', href: './apps/traceforge/', status: 'Browser product' },
-  { code: '02', label: 'VULNSCOPE', type: 'Security intelligence', href: './apps/vulnscope/', status: 'Browser product' },
-  { code: '03', label: 'PIPELINE CONTROL', type: 'Release engineering', href: './apps/pipeline-control/', status: 'Public API + demo' },
-  { code: '04', label: 'POLYGLOT LAB', type: 'Programming systems', href: './apps/polyglot-lab/', status: 'Browser experiments' },
+  { code: '01', label: 'TRACEFORGE', type: 'Observability', href: `${appBase}/apps/traceforge/`, status: 'Browser product' },
+  { code: '02', label: 'VULNSCOPE', type: 'Security intelligence', href: `${appBase}/apps/vulnscope/`, status: 'Browser product' },
+  { code: '03', label: 'PIPELINE CONTROL', type: 'Release engineering', href: `${appBase}/apps/pipeline-control/`, status: 'Public API + demo' },
+  { code: '04', label: 'POLYGLOT LAB', type: 'Programming systems', href: `${appBase}/apps/polyglot-lab/`, status: 'Browser experiments' },
 ];
 
 const work = [

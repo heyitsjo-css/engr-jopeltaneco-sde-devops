@@ -4,7 +4,9 @@ test('portfolio loads and exposes all independent products', async ({ page }) =>
   await page.goto('/engr-jopeltaneco-sde-devops/');
   await expect(page.getByRole('heading', { name: /Jopel Taneco/i })).toBeVisible();
   for (const name of ['TRACEFORGE', 'VULNSCOPE', 'PIPELINE CONTROL', 'POLYGLOT LAB']) {
-    await expect(page.getByRole('link', { name: new RegExp(name, 'i') })).toBeVisible();
+    const link = page.getByRole('link', { name: new RegExp(name, 'i') });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', /\/engr-jopeltaneco-sde-devops\/apps\//);
   }
 });
 
