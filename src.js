@@ -194,24 +194,3 @@ document.querySelectorAll('[data-step]').forEach((button) => {
   });
 });
 
-async function loadRepositorySignal() {
-  const status = document.querySelector('#release-status');
-  const detail = document.querySelector('#release-detail');
-  const result = document.querySelector('#release-result');
-  try {
-    const response = await fetch('https://api.github.com/repos/heyitsjo-css/engr-jopeltaneco-sde-devops/actions/runs?per_page=1');
-    if (!response.ok) throw new Error('Repository signal unavailable');
-    const payload = await response.json();
-    const run = payload.workflow_runs?.[0];
-    if (!run) throw new Error('No workflow run found');
-    status.textContent = run.conclusion === 'success' ? 'LIVE · DEPLOYED' : run.status.toUpperCase();
-    detail.textContent = `Latest ${run.name}`;
-    result.textContent = run.conclusion === 'success' ? 'Build + deploy passed' : run.status;
-  } catch {
-    status.textContent = 'REPOSITORY VERIFIED';
-    detail.textContent = 'Latest repository signal';
-    result.textContent = 'Public workflow unavailable';
-  }
-}
-
-loadRepositorySignal();
