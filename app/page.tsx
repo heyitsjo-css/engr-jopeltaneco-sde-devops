@@ -2,6 +2,7 @@ const systems = [
   {
     label: 'Telemetry',
     detail: 'Signals, SLOs, deploy traces',
+    href: './apps/traceforge/',
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 12h4l2.5-7 5 14 2.5-7H21" />
@@ -11,6 +12,7 @@ const systems = [
   {
     label: 'Vulnerabilities',
     detail: 'Severity, policy, remediation',
+    href: './apps/vulnscope/',
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3 21 7v5c0 5-3.8 8-9 9-5.2-1-9-4-9-9V7l9-4Z" />
@@ -21,6 +23,7 @@ const systems = [
   {
     label: 'CI/CD',
     detail: 'Build, verify, release',
+    href: './apps/telemetry.html',
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="5" cy="12" r="2" />
@@ -68,8 +71,9 @@ export default function Home() {
 
             <div className="mt-12 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-3">
               {systems.map((system) => (
-                <article
+                <a
                   key={system.label}
+                  href={system.href}
                   className="group min-h-44 border border-white/10 bg-white/[0.025] p-5 transition hover:border-teal-300/40 hover:bg-teal-300/[0.045]"
                 >
                   <div className="mb-8 h-11 w-11 text-teal-300 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:stroke-[1.4]">
@@ -80,7 +84,7 @@ export default function Home() {
                   <span className="mt-5 block text-[10px] tracking-[0.14em] text-slate-500">
                     OPERATING SYSTEM
                   </span>
-                </article>
+                </a>
               ))}
             </div>
           </div>

@@ -24,6 +24,14 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npm run test --workspace @portfolio/traceforge
+      - run: npm run build --workspace @portfolio/traceforge
+      - run: npm run test --workspace @portfolio/vulnscope
+      - run: npm run build --workspace @portfolio/vulnscope
+      - run: Copy-Item apps/traceforge/dist/* public/apps/traceforge/ -Recurse -Force
+        shell: pwsh
+      - run: Copy-Item apps/vulnscope/dist/* public/apps/vulnscope/ -Recurse -Force
+        shell: pwsh
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

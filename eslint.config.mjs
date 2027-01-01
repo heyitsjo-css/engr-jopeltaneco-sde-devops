@@ -5,7 +5,7 @@ import nextTs from 'eslint-config-next/typescript';
 const config = defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores(['.next/**', 'dist/**', 'node_modules/**', 'apps/**', 'src.js', 'style.css']),
+  globalIgnores(['.next/**', 'dist/**', 'node_modules/**', 'apps/**', 'public/apps/**', 'src.js', 'style.css']),
 ]);
 
 export default config;

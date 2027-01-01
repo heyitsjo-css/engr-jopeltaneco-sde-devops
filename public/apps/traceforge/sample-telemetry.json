@@ -1,0 +1,13 @@
+{
+  "state": "IMPORTED DATA",
+  "metrics": [
+    { "timestamp": "2027-01-01T00:00:00Z", "cpu": 31, "memory": 48, "requests": 720, "errors": 0.6, "p95": 190 },
+    { "timestamp": "2027-01-01T01:00:00Z", "cpu": 36, "memory": 52, "requests": 810, "errors": 0.7, "p95": 210 }
+  ],
+  "traces": [
+    { "id": "tr-imported", "service": "checkout-api", "operation": "POST /checkout", "duration": 320, "status": "ok", "timestamp": "2027-01-01T01:00:00Z", "spans": [{ "name": "gateway", "service": "edge", "duration": 320, "offset": 0, "status": "ok" }] }
+  ],
+  "logs": [
+    { "timestamp": "2027-01-01T01:00:00Z", "severity": "INFO", "service": "checkout-api", "traceId": "tr-imported", "message": "imported request completed", "attributes": { "status": 200 } }
+  ]
+}

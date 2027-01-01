@@ -17,4 +17,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run test --workspace @portfolio/traceforge
+      - run: npm run build --workspace @portfolio/traceforge
+      - run: npm run test --workspace @portfolio/vulnscope
+      - run: npm run build --workspace @portfolio/vulnscope
       - run: npm run build
