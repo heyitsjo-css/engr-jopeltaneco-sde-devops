@@ -27,6 +27,7 @@
 - POLYGLOT LAB: 7 tests.
 - OSV adapter: 2 tests.
 - Playwright: 11 tests.
+- Total unit/integration tests: 30.
 - Accessibility axe: zero violations in the five current experiences.
 - Production build: pass.
 

@@ -8,13 +8,13 @@ Live GitHub Pages Lighthouse 13 runs using headless Chromium for performance and
 
 | Experience | Performance | Accessibility | LCP ms | CLS | Requests | Transfer bytes |
 |---|---:|---:|---:|---:|---:|---:|
-| Portfolio | 0.83 | 0.96 | 903 | 0 | 18 | 167,143 |
-| Architecture Studio | 0.90 | 0.95 | 914 | 0 | 19 | 166,415 |
+| Portfolio | 0.84 | 1.00 | 1,148 | 0 | 18 | 166,886 |
+| Architecture Studio | 0.90 | 0.96 | 1,181 | 0 | 19 | 166,505 |
 | Engineering Process | 0.90 | 1.00 | 907 | 0 | 18 | 164,934 |
-| TRACEFORGE | 0.90 | 0.86 | 1,377 | 0 | 3 | 7,078 |
-| VULNSCOPE | 0.90 | 0.92 | 1,126 | 0 | 3 | 5,941 |
-| PIPELINE CONTROL | 0.90 | 1.00 | 1,042 | 0 | 3 | 7,417 |
-| POLYGLOT LAB | 0.90 | 0.94 | 1,301 | 0 | 3 | 7,088 |
+| TRACEFORGE | 0.90 | 0.98 | 1,326 | 0 | 3 | 7,739 |
+| VULNSCOPE | 0.90 | 1.00 | 1,349 | 0 | 3 | 6,894 |
+| PIPELINE CONTROL | 0.90 | 1.00 | 1,272 | 0 | 3 | 8,031 |
+| POLYGLOT LAB | 0.90 | 1.00 | 1,325 | 0 | 3 | 7,865 |
 
 ## Bottlenecks
 

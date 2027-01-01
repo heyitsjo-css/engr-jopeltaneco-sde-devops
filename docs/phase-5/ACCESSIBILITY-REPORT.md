@@ -36,13 +36,13 @@ The final automated run reported zero axe violations across the portfolio, TRACE
 
 | Experience | Score |
 |---|---:|
-| Portfolio | 0.96 |
-| Architecture Studio | 0.95 |
+| Portfolio | 1.00 |
+| Architecture Studio | 0.96 |
 | Engineering Process | 1.00 |
-| TRACEFORGE | 0.86 |
-| VULNSCOPE | 0.92 |
+| TRACEFORGE | 0.98 |
+| VULNSCOPE | 1.00 |
 | PIPELINE CONTROL | 1.00 |
-| POLYGLOT LAB | 0.94 |
+| POLYGLOT LAB | 1.00 |
 
 These are laboratory scores, not a WCAG certification.
 
