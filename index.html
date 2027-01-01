@@ -11,25 +11,36 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <a class="skip-link" href="#work">Skip to selected work</a>
     <div class="noise" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="cursor-aura" aria-hidden="true"></div>
     <header class="nav">
       <a class="brand" href="#top" aria-label="Jopel Taneco home">
         <span class="brand-mark">JT</span>
         <span>Jopel Taneco</span>
       </a>
       <nav aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#systems">Systems</a>
-        <a href="#about">About</a>
+        <a href="#work" data-nav>Work</a>
+        <a href="#systems" data-nav>Systems</a>
+        <a href="#about" data-nav>About</a>
       </nav>
       <a class="nav-contact" href="mailto:engr.jopeltaneco.dev.cpe@gmail.com">Let's talk <span>↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
     </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="#work">Work <span>01</span></a>
+      <a href="#systems">Systems <span>02</span></a>
+      <a href="#about">About <span>03</span></a>
+    </nav>
 
     <main id="top">
       <section class="hero">
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-copy">
-          <div class="eyebrow"><span class="pulse"></span> Available for ambitious software work</div>
+          <div class="eyebrow"><span class="pulse"></span> Software Development Engineer · Philippines</div>
           <h1>I engineer<br /><span class="gradient-text">systems that matter.</span></h1>
           <p class="hero-lead">Software Development Engineer creating secure airline platforms, intelligent developer tools, and AI that operates inside deliberate boundaries.</p>
           <div class="hero-actions">
@@ -52,7 +63,7 @@
             <div class="code-line"><span>06</span><code>&nbsp;&nbsp;current: <q>"shipping useful systems"</q></code></div>
             <div class="code-line"><span>07</span><code>};</code></div>
           </div>
-          <div class="terminal-status"><span>System status</span><strong>All systems operational</strong></div>
+          <div class="terminal-status"><span>Profile status</span><strong>Loaded with verified evidence</strong></div>
         </div>
         <div class="hero-metrics">
           <div><strong>40<span>+</span></strong><p>features & fixes shipped</p></div>
@@ -82,6 +93,11 @@
             <div class="project-meta"><span>PERSONAL PROJECT</span><span>DEC 2026</span></div>
             <h3>StoreSync</h3>
             <p>A POS integration hub that reconciles every store before money reaches the ERP or bank. Signed REST intake, XML/CSV integrations, SQL Server settlement, and independent cross-checks.</p>
+            <div class="case-study">
+              <div><span>CHALLENGE</span><p>Reconcile legacy tills, restatements, and settlement data before posting.</p></div>
+              <div><span>APPROACH</span><p>Signed intake, deterministic validation, a set-based SQL settlement, and an independent C# cross-check.</p></div>
+              <div><span>OUTCOME</span><p>A repeatable demo pipeline that holds exceptions for review instead of posting blindly.</p></div>
+            </div>
             <div class="stat-row">
               <div><strong>57</strong><span>tests passing</span></div>
               <div><strong>897</strong><span>demo transactions</span></div>
@@ -123,6 +139,10 @@
             <div class="mini-stats"><strong>3,108</strong><span>lines of TypeScript</span><strong>23</strong><span>tests passing</span></div>
             <div class="tags"><span>Node.js</span><span>SQLite</span><span>RAG</span></div>
           </article>
+        </div>
+        <div class="project-note">
+          <span>PRIVATE / PRIVATE REPOSITORY WORK</span>
+          <p>Personal repositories and employer source remain private. Project descriptions show the engineering problem, decisions, and evidence available for public discussion.</p>
         </div>
       </section>
 
