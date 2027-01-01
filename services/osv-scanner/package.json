@@ -1,0 +1,11 @@
+{
+  "name": "@engineering-control/osv-scanner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test('portfolio loads and exposes all independent products', async ({ page }) => {
   await page.goto('/engr-jopeltaneco-sde-devops/');
@@ -59,6 +60,20 @@ test('portfolio remains within a mobile viewport and exposes keyboard links', as
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
+test('independent applications remain within a 375px viewport', async ({ page }) => {
+  for (const path of [
+    '/engr-jopeltaneco-sde-devops/apps/traceforge/index.html',
+    '/engr-jopeltaneco-sde-devops/apps/vulnscope/index.html',
+    '/engr-jopeltaneco-sde-devops/apps/pipeline-control/index.html',
+    '/engr-jopeltaneco-sde-devops/apps/polyglot-lab/index.html',
+  ]) {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, path).toBeLessThanOrEqual(1);
+  }
+});
+
 test('production shell exposes measured resource timing', async ({ page }) => {
   await page.goto('/engr-jopeltaneco-sde-devops/');
   await page.waitForLoadState('networkidle');
@@ -85,4 +100,33 @@ test('captures responsive redesign evidence', async ({ page }) => {
       fullPage: true,
     });
   }
+});
+
+test('automated accessibility audit covers all five experiences', async ({ page }) => {
+  const paths = [
+    '/engr-jopeltaneco-sde-devops/',
+    '/engr-jopeltaneco-sde-devops/apps/traceforge/index.html',
+    '/engr-jopeltaneco-sde-devops/apps/vulnscope/index.html',
+    '/engr-jopeltaneco-sde-devops/apps/pipeline-control/index.html',
+    '/engr-jopeltaneco-sde-devops/apps/polyglot-lab/index.html',
+  ];
+  const violations = [];
+  for (const path of paths) {
+    await page.goto(path);
+    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    violations.push({
+      path,
+      count: result.violations.length,
+      violations: result.violations.map((violation) => ({
+        id: violation.id,
+        impact: violation.impact,
+        help: violation.help,
+        nodes: violation.nodes.length,
+        targets: violation.nodes.map((node) => node.target),
+        summaries: violation.nodes.map((node) => node.failureSummary),
+      })),
+    });
+  }
+  console.log(`Accessibility audit: ${JSON.stringify(violations)}`);
+  expect(violations.every((entry) => entry.count === 0)).toBe(true);
 });

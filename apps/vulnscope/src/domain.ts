@@ -1,4 +1,4 @@
-export type Severity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+export type Severity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
 export type ScanState = 'SCAN PASSED' | 'FINDINGS DETECTED' | 'SCAN FAILED' | 'SCAN NOT RUN' | 'SCAN DATA UNAVAILABLE';
 
 export function escapeHtml(value: unknown): string {
@@ -16,6 +16,7 @@ export interface PackageRecord {
   ecosystem: string;
   direct: boolean;
   relationships: string[];
+  purl?: string;
 }
 
 export interface Finding {
@@ -29,6 +30,7 @@ export interface Finding {
   fixedVersion?: string;
   advisory: string;
   status: 'OPEN' | 'MITIGATED';
+  references: string[];
 }
 
 export interface ScanResult {
@@ -44,22 +46,30 @@ export const demonstrationScan: ScanResult = {
   format: 'DEMONSTRATION',
   provenance: 'Synthetic findings for interface and remediation workflow demonstration.',
   packages: [
-    { name: 'express', version: '4.18.2', ecosystem: 'npm', direct: true, relationships: ['body-parser', 'qs'] },
-    { name: 'body-parser', version: '1.20.1', ecosystem: 'npm', direct: false, relationships: [] },
-    { name: 'qs', version: '6.11.0', ecosystem: 'npm', direct: false, relationships: [] },
+    { name: 'express', version: '4.18.2', ecosystem: 'npm', direct: true, relationships: ['body-parser', 'qs'], purl: 'pkg:npm/express@4.18.2' },
+    { name: 'body-parser', version: '1.20.1', ecosystem: 'npm', direct: false, relationships: [], purl: 'pkg:npm/body-parser@1.20.1' },
+    { name: 'qs', version: '6.11.0', ecosystem: 'npm', direct: false, relationships: [], purl: 'pkg:npm/qs@6.11.0' },
   ],
   findings: [
-    { id: 'GHSA-demo-001', source: 'DEMO', severity: 'HIGH', cvss: 7.5, package: 'qs', installedVersion: '6.11.0', affected: '< 6.11.2', fixedVersion: '6.11.2', advisory: 'Demonstration advisory; verify against authoritative OSV data.', status: 'OPEN' },
-    { id: 'GHSA-demo-002', source: 'DEMO', severity: 'MEDIUM', cvss: 5.3, package: 'body-parser', installedVersion: '1.20.1', affected: '< 1.20.3', fixedVersion: '1.20.3', advisory: 'Demonstration advisory; verify against authoritative OSV data.', status: 'MITIGATED' },
+    { id: 'GHSA-demo-001', source: 'DEMO', severity: 'HIGH', cvss: 7.5, package: 'qs', installedVersion: '6.11.0', affected: '< 6.11.2', fixedVersion: '6.11.2', advisory: 'Demonstration advisory; verify against authoritative OSV data.', status: 'OPEN', references: [] },
+    { id: 'GHSA-demo-002', source: 'DEMO', severity: 'MEDIUM', cvss: 5.3, package: 'body-parser', installedVersion: '1.20.1', affected: '< 1.20.3', fixedVersion: '1.20.3', advisory: 'Demonstration advisory; verify against authoritative OSV data.', status: 'MITIGATED', references: [] },
   ],
 };
 
 function parsePackages(document: Record<string, unknown>, format: ScanResult['format']): PackageRecord[] {
   if (format === 'CycloneDX') {
     const components = Array.isArray(document.components) ? document.components : [];
+    const dependencies = Array.isArray(document.dependencies) ? document.dependencies : [];
+    const relationshipMap = new Map<string, string[]>();
+    dependencies.forEach((dependency) => {
+      const item = dependency as Record<string, unknown>;
+      const ref = String(item.ref ?? '');
+      relationshipMap.set(ref, Array.isArray(item.dependsOn) ? item.dependsOn.map(String) : []);
+    });
     return components.map((component) => {
       const item = component as Record<string, unknown>;
-      return { name: String(item.name ?? 'unknown'), version: String(item.version ?? 'unknown'), ecosystem: 'CycloneDX', direct: true, relationships: [] };
+      const ref = String(item['bom-ref'] ?? '');
+      return { name: String(item.name ?? 'unknown'), version: String(item.version ?? 'unknown'), ecosystem: 'CycloneDX', direct: true, relationships: relationshipMap.get(ref) ?? [], purl: typeof item.purl === 'string' ? item.purl : undefined };
     });
   }
   const packages = Array.isArray(document.packages) ? document.packages : [];
@@ -67,7 +77,9 @@ function parsePackages(document: Record<string, unknown>, format: ScanResult['fo
     const pkg = item as Record<string, unknown>;
     const name = String(pkg.name ?? pkg.packageName ?? 'unknown');
     const version = String(pkg.versionInfo ?? pkg.version ?? 'unknown');
-    return { name, version, ecosystem: 'SPDX', direct: true, relationships: [] };
+    const externalRefs = Array.isArray(pkg.externalRefs) ? pkg.externalRefs : [];
+    const purl = externalRefs.map((reference) => (reference as Record<string, unknown>).referenceLocator).find((locator) => typeof locator === 'string' && locator.startsWith('pkg:')) as string | undefined;
+    return { name, version, ecosystem: 'SPDX', direct: true, relationships: [], purl };
   });
 }
 
@@ -98,8 +110,20 @@ export function summarizeFindings(findings: Finding[]) {
       summary[finding.severity] += 1;
       return summary;
     },
-    { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 } as Record<Severity, number>,
+    { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0, UNKNOWN: 0 } as Record<Severity, number>,
   );
+}
+
+export async function runOsvScan(apiUrl: string, packages: PackageRecord[], fetchImpl: typeof fetch = fetch): Promise<Finding[]> {
+  const endpoint = new URL('/api/osv/querybatch', apiUrl);
+  const response = await fetchImpl(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ components: packages.map((pkg) => ({ name: pkg.name, version: pkg.version, ecosystem: pkg.ecosystem, purl: pkg.purl })) }),
+  });
+  if (!response.ok) throw new Error(`OSV service returned ${response.status}.`);
+  const payload = await response.json() as { findings?: Finding[] };
+  return Array.isArray(payload.findings) ? payload.findings : [];
 }
 
 export function filterPackages(packages: PackageRecord[], query: string): PackageRecord[] {

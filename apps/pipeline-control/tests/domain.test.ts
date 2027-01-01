@@ -28,6 +28,11 @@ describe('PIPELINE CONTROL domain', () => {
     await expect(fetchPublicRepository('../../bad', 'repo')).rejects.toThrow();
   });
 
+  it('returns a rate-limit-safe error instead of fabricated live data', async () => {
+    const fetchMock = async () => ({ ok: false, status: 429, json: async () => ({}) }) as Response;
+    await expect(fetchPublicRepository('owner', 'ratelimit', fetchMock as typeof fetch)).rejects.toThrow('rate limit');
+  });
+
   it('escapes API-derived run and release fields', () => {
     expect(escapeHtml('<script>alert(1)</script>')).not.toContain('<script>');
   });

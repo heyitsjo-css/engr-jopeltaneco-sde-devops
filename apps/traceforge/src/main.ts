@@ -1,4 +1,5 @@
 import './styles.css';
+import './a11y.css';
 import { demoDataset, escapeHtml, filterLogs, filterMetrics, filterTraces, parseImportedTelemetry, type TelemetryDataset } from './domain';
 
 let dataset: TelemetryDataset = demoDataset;
@@ -8,13 +9,14 @@ let selectedTraceId = dataset.traces[0].id;
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
+  <a class="skip-link" href="#traceforge-main">Skip to observability workbench</a>
   <div class="shell">
     <aside class="sidebar">
       <a class="brand" href="../../index.html"><i>TF</i><span>TRACEFORGE</span></a>
       <nav><a class="active" href="#metrics">Metrics</a><a href="#traces">Traces</a><a href="#logs">Logs</a><a href="#health">Health</a></nav>
-      <div class="source"><span>DATA SOURCE</span><strong id="data-state">DEMONSTRATION DATA</strong><p>Generated sample telemetry only. No production backend is connected.</p></div>
+      <div class="source"><span>DATA SOURCE</span><strong id="data-state" aria-live="polite">DEMONSTRATION DATA</strong><p>Generated sample telemetry only. No production backend is connected.</p></div>
     </aside>
-    <main>
+    <main id="traceforge-main" tabindex="-1">
       <header class="topbar"><span>OBSERVABILITY WORKBENCH / DEMONSTRATION</span><a href="../../index.html">← Portfolio</a></header>
       <section class="content">
         <div class="heading"><div><span class="kicker">SYSTEM OBSERVABILITY</span><h1>Trace the impact, not the symptom.</h1></div><p>Interactive metrics, distributed traces, structured logs, and dependency health in one browser application.</p></div>
@@ -33,18 +35,18 @@ app.innerHTML = `
             <article><span>ERROR RATE</span><strong id="errors">--</strong><small>percent</small></article>
             <article><span>P95 LATENCY</span><strong id="p95">--</strong><small>milliseconds</small></article>
           </div>
-          <div class="chart" id="chart" aria-label="Metric time series"></div>
+          <div class="chart" id="chart" role="img" aria-label="Metric time series for the selected range and service"></div>
           <div class="chart-axis"><span>OLDEST</span><span>TIME SERIES</span><span>NEWEST</span></div>
         </section>
         <div class="split">
           <section id="traces" class="panel">
-            <div class="panel-head"><span>DISTRIBUTED TRACES</span><input id="trace-search" placeholder="Search trace, service, operation"></div>
+            <div class="panel-head"><span>DISTRIBUTED TRACES</span><label><span class="sr-only">Search traces</span><input id="trace-search" aria-label="Search traces" placeholder="Search trace, service, operation"></label></div>
             <div id="trace-list" class="trace-list"></div>
             <div id="trace-detail" class="trace-detail"></div>
           </section>
           <section id="logs" class="panel">
-            <div class="panel-head"><span>STRUCTURED LOGS</span><select id="severity"><option>ALL</option><option>ERROR</option><option>WARN</option><option>INFO</option></select></div>
-            <input id="log-search" class="search" placeholder="Search message, trace ID, or service">
+            <div class="panel-head"><span>STRUCTURED LOGS</span><label><span class="sr-only">Log severity</span><select id="severity" aria-label="Log severity"><option>ALL</option><option>ERROR</option><option>WARN</option><option>INFO</option></select></label></div>
+            <label><span class="sr-only">Search logs</span><input id="log-search" class="search" aria-label="Search logs" placeholder="Search message, trace ID, or service"></label>
             <div id="log-list" class="log-list"></div>
           </section>
         </div>

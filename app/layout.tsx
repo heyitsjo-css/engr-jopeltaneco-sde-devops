@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </nav>
           <span className="studio-role">Software Engineering · DevSecOps</span>
         </header>
-        <div id="main">{children}</div>
+        <main id="main" tabIndex={-1}>{children}</main>
       </body>
     </html>
   );

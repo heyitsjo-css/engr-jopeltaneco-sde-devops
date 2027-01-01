@@ -24,6 +24,14 @@ describe('TRACEFORGE domain', () => {
     expect(() => parseImportedTelemetry({ metrics: [] })).toThrow();
   });
 
+  it('rejects malformed metric records', () => {
+    expect(() => parseImportedTelemetry({
+      metrics: [{ timestamp: 'now', cpu: 'high', memory: 1, requests: 1, errors: 1, p95: 1 }],
+      traces: [],
+      logs: [],
+    })).toThrow();
+  });
+
   it('escapes imported output before DOM rendering', () => {
     expect(escapeHtml('<script>alert(1)</script>')).toBe('&lt;script&gt;alert(1)&lt;/script&gt;');
   });

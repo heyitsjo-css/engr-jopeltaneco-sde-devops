@@ -16,7 +16,8 @@
     "apps/traceforge",
     "apps/vulnscope",
     "apps/pipeline-control",
-    "apps/polyglot-lab"
+    "apps/polyglot-lab",
+    "services/osv-scanner"
   ],
   "dependencies": {
     "next": "^16.5.3",
@@ -24,6 +25,7 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^24.0.0",
@@ -31,6 +33,7 @@
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.3",
+    "lighthouse": "^13.9.1",
     "prettier": "^3.6.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0"

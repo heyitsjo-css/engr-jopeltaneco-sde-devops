@@ -132,5 +132,22 @@ export function parseImportedTelemetry(value: unknown): TelemetryDataset {
   if (!Array.isArray(dataset.metrics) || !Array.isArray(dataset.traces) || !Array.isArray(dataset.logs)) {
     throw new Error('The dataset must contain metrics, traces, and logs arrays.');
   }
+  if (dataset.metrics.length > 1000 || dataset.traces.length > 500 || dataset.logs.length > 2000) {
+    throw new Error('Imported telemetry exceeds the supported item limits.');
+  }
+  const validMetrics = dataset.metrics.every((point) => point && typeof point.timestamp === 'string'
+    && ['cpu', 'memory', 'requests', 'errors', 'p95'].every((key) => Number.isFinite(point[key as keyof MetricPoint])));
+  if (!validMetrics) throw new Error('One or more metric records are invalid.');
+  const validTraces = dataset.traces.every((trace) => trace && typeof trace.id === 'string'
+    && typeof trace.service === 'string' && typeof trace.operation === 'string'
+    && Number.isFinite(trace.duration) && Array.isArray(trace.spans)
+    && trace.spans.every((span) => span && typeof span.name === 'string' && typeof span.service === 'string'
+      && Number.isFinite(span.duration) && Number.isFinite(span.offset)));
+  if (!validTraces) throw new Error('One or more trace records are invalid.');
+  const validLogs = dataset.logs.every((log) => log && typeof log.timestamp === 'string'
+    && ['INFO', 'WARN', 'ERROR'].includes(log.severity) && typeof log.service === 'string'
+    && typeof log.traceId === 'string' && typeof log.message === 'string'
+    && log.attributes && typeof log.attributes === 'object');
+  if (!validLogs) throw new Error('One or more log records are invalid.');
   return { state: 'IMPORTED DATA', metrics: dataset.metrics as MetricPoint[], traces: dataset.traces as Trace[], logs: dataset.logs as LogEntry[] };
 }

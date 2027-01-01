@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -16,6 +14,8 @@ concurrency:
 
 jobs:
   build:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +33,7 @@ jobs:
       - run: npm run build --workspace @portfolio/pipeline-control
       - run: npm run test --workspace @portfolio/polyglot-lab
       - run: npm run build --workspace @portfolio/polyglot-lab
+      - run: npm test --workspace @engineering-control/osv-scanner
       - run: Copy-Item apps/traceforge/dist/* public/apps/traceforge/ -Recurse -Force
         shell: pwsh
       - run: Copy-Item apps/vulnscope/dist/* public/apps/vulnscope/ -Recurse -Force
@@ -48,6 +49,9 @@ jobs:
           path: out
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

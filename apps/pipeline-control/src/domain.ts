@@ -50,6 +50,8 @@ export interface PipelineDataset {
   releases: ReleaseRecord[];
 }
 
+const repositoryCache = new Map<string, { expiresAt: number; value: PipelineDataset }>();
+
 export const stageDefinitions = [
   { name: 'SOURCE', purpose: 'Identify the reviewed commit, branch, trigger, and release context.', inputs: 'Commit + event', outputs: 'Immutable revision', control: 'Branch protection and review policy' },
   { name: 'BUILD', purpose: 'Restore dependencies and produce a deterministic application artifact.', inputs: 'Locked dependencies', outputs: 'Build artifact', control: 'Pinned toolchain and reproducible install' },
@@ -123,13 +125,29 @@ export async function fetchPublicRepository(owner: string, repo: string, fetchIm
   const normalizedOwner = owner.trim();
   const normalizedRepo = repo.trim();
   if (!/^[A-Za-z0-9_.-]+$/.test(normalizedOwner) || !/^[A-Za-z0-9_.-]+$/.test(normalizedRepo)) throw new Error('Repository owner and name must use GitHub identifier characters.');
+  const cacheKey = `${normalizedOwner}/${normalizedRepo}`;
+  const cached = repositoryCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'Pipeline-Control-Portfolio' };
-  const runsResponse = await fetchImpl(`https://api.github.com/repos/${normalizedOwner}/${normalizedRepo}/actions/runs?per_page=10`, { headers });
+  const request = async (url: string) => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15_000);
+    try {
+      return await fetchImpl(url, { headers, signal: controller.signal });
+    } finally {
+      clearTimeout(timeout);
+    }
+  };
+  const runsResponse = await request(`https://api.github.com/repos/${normalizedOwner}/${normalizedRepo}/actions/runs?per_page=10`);
+  if (runsResponse.status === 429) throw new Error('GitHub API rate limit reached. Retry after the indicated reset time or use demonstration data.');
+  if (runsResponse.status === 403) throw new Error('GitHub API denied the request. Check repository visibility and rate-limit state.');
   if (!runsResponse.ok) throw new Error(`GitHub workflow request failed (${runsResponse.status}).`);
   const runsPayload = await runsResponse.json() as { workflow_runs?: Record<string, unknown>[] };
   const runs = await Promise.all((runsPayload.workflow_runs ?? []).slice(0, 5).map(async (run) => {
     const runId = Number(run.id);
-    const jobsResponse = await fetchImpl(`https://api.github.com/repos/${normalizedOwner}/${normalizedRepo}/actions/runs/${runId}/jobs?per_page=50`, { headers });
+    const jobsResponse = await request(`https://api.github.com/repos/${normalizedOwner}/${normalizedRepo}/actions/runs/${runId}/jobs?per_page=50`);
+    if (jobsResponse.status === 429) throw new Error('GitHub API rate limit reached while retrieving jobs.');
+    if (jobsResponse.status === 403) throw new Error('GitHub API denied the jobs request.');
     if (!jobsResponse.ok) throw new Error(`GitHub jobs request failed (${jobsResponse.status}).`);
     const jobsPayload = await jobsResponse.json() as { jobs?: Array<Record<string, unknown>> };
     const jobs: WorkflowJob[] = (jobsPayload.jobs ?? []).map((job) => ({
@@ -147,7 +165,9 @@ export async function fetchPublicRepository(owner: string, repo: string, fetchIm
     }));
     return parseRun(run, jobs);
   }));
-  const releasesResponse = await fetchImpl(`https://api.github.com/repos/${normalizedOwner}/${normalizedRepo}/releases?per_page=10`, { headers });
+  const releasesResponse = await request(`https://api.github.com/repos/${normalizedOwner}/${normalizedRepo}/releases?per_page=10`);
+  if (releasesResponse.status === 429) throw new Error('GitHub API rate limit reached while retrieving releases.');
+  if (releasesResponse.status === 403) throw new Error('GitHub API denied the releases request.');
   if (!releasesResponse.ok) throw new Error(`GitHub releases request failed (${releasesResponse.status}).`);
   const releasesPayload = await releasesResponse.json() as Array<Record<string, unknown>>;
   const releases: ReleaseRecord[] = releasesPayload.map((release) => ({
@@ -157,5 +177,7 @@ export async function fetchPublicRepository(owner: string, repo: string, fetchIm
     url: String(release.html_url ?? ''),
     commit: String(release.target_commitish ?? 'unknown'),
   }));
-  return { state: 'LIVE DATA', repository: `${normalizedOwner}/${normalizedRepo}`, runs, releases };
+  const result = { state: 'LIVE DATA', repository: `${normalizedOwner}/${normalizedRepo}`, runs, releases } as PipelineDataset;
+  repositoryCache.set(cacheKey, { expiresAt: Date.now() + 60_000, value: result });
+  return result;
 }

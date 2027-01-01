@@ -1,4 +1,5 @@
 import './styles.css';
+import './a11y.css';
 import { demonstrationDataset, escapeHtml, fetchPublicRepository, stageDefinitions, type PipelineDataset } from './domain';
 
 let dataset: PipelineDataset = demonstrationDataset;
@@ -13,11 +14,12 @@ function safeExternalUrl(value: string): string {
 }
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
+  <a class="skip-link" href="#pipeline-main">Skip to pipeline workbench</a>
   <div class="shell"><aside><a class="brand" href="../../index.html"><i>PC</i><span>PIPELINE CONTROL</span></a><nav><a class="active" href="#pipeline">Pipeline</a><a href="#runs">Workflow runs</a><a href="#releases">Releases</a><a href="#gates">Quality gates</a></nav><div class="source"><span>DATA SOURCE</span><strong id="data-state">DEMONSTRATION DATA</strong><p id="data-detail">Synthetic pipeline and release records.</p></div></aside>
-  <main><header><span>CI/CD & RELEASE ENGINEERING</span><a href="../../index.html">← Portfolio</a></header><section class="content">
+  <main id="pipeline-main" tabindex="-1"><header><span>CI/CD & RELEASE ENGINEERING</span><a href="../../index.html">← Portfolio</a></header><section class="content">
     <div class="heading"><div><span class="kicker">EXECUTION VISIBILITY</span><h1>Release flow with evidence.</h1></div><p>Explore GitHub Actions runs, stages, quality gates, failure details, and release history. Public repository connections are live; demonstration records remain explicitly labeled.</p></div>
-    <div class="connect"><label>Repository <input id="repository" value="heyitsjo-css/engr-jopeltaneco-sde-devops"></label><button id="connect">Connect public repository</button><button id="demo">Load demonstration</button><span id="connection-state">DEMONSTRATION DATA</span></div>
-    <section id="pipeline" class="panel"><div class="panel-head"><span>INTERACTIVE RELEASE PIPELINE</span><b id="pipeline-summary">12 CONTROLLED STAGES</b></div><div id="stage-flow" class="stage-flow"></div><div id="stage-detail" class="stage-detail"></div></section>
+    <div class="connect"><label>Repository <input id="repository" value="heyitsjo-css/engr-jopeltaneco-sde-devops"></label><button id="connect">Connect public repository</button><button id="demo">Load demonstration</button><span id="connection-state" aria-live="polite">DEMONSTRATION DATA</span></div>
+    <section id="pipeline" class="panel"><div class="panel-head"><span>INTERACTIVE RELEASE PIPELINE</span><b id="pipeline-summary">12 CONTROLLED STAGES</b></div><div id="stage-flow" class="stage-flow"></div><div id="stage-detail" class="stage-detail" aria-live="polite"></div></section>
     <div class="split"><section id="runs" class="panel"><div class="panel-head"><span>WORKFLOW RUNS</span><b>GITHUB API / PUBLIC</b></div><div id="run-list"></div></section><section id="releases" class="panel"><div class="panel-head"><span>RELEASE INTELLIGENCE</span><b>TAG + COMMIT CONTEXT</b></div><div id="release-list"></div></section></div>
     <section id="gates" class="panel"><div class="panel-head"><span>QUALITY GATE MONITOR</span><b>NO INFERENCE FROM MISSING DATA</b></div><div class="gate-grid"><article><span>UNIT TESTS</span><strong id="unit-state">UNKNOWN</strong></article><article><span>INTEGRATION TESTS</span><strong id="integration-state">UNKNOWN</strong></article><article><span>LINT / TYPES</span><strong id="quality-state">UNKNOWN</strong></article><article><span>SECURITY / DEPENDENCY</span><strong id="security-state">UNKNOWN</strong></article></div></section>
     <footer>PIPELINE CONTROL · PUBLIC GITHUB API WHEN CONNECTED · DEMONSTRATION DATA OTHERWISE</footer>
@@ -36,6 +38,7 @@ function renderPipeline() {
   flow.querySelectorAll('[data-stage]').forEach((button) => button.addEventListener('click', () => {
     selectedStage = Number((button as HTMLElement).dataset.stage);
     renderPipeline();
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-stage="${selectedStage}"]`)?.focus());
   }));
   const stage = stageDefinitions[selectedStage];
   const run = dataset.runs[0];
@@ -45,11 +48,11 @@ function renderPipeline() {
 }
 
 function renderRuns() {
-  document.querySelector('#run-list')!.innerHTML = dataset.runs.map((run) => `<article><div><span>${escapeHtml(run.branch)} · ${escapeHtml(run.sha)}</span><strong>${escapeHtml(run.name)}</strong><em class="${run.conclusion === 'failure' ? 'failure' : run.conclusion === 'success' ? 'success' : ''}">${escapeHtml(run.conclusion.toUpperCase())}</em></div><p>${escapeHtml(run.event)} · ${escapeHtml(run.createdAt || 'UNKNOWN')} · ${run.jobs.length} jobs</p><a href="${safeExternalUrl(run.htmlUrl)}" target="_blank" rel="noreferrer">Open GitHub run ↗</a></article>`).join('') || '<p class="empty">No workflow runs are available.</p>';
+  document.querySelector('#run-list')!.innerHTML = dataset.runs.map((run) => `<article><div><span>${escapeHtml(run.branch)} · ${escapeHtml(run.sha)}</span><strong>${escapeHtml(run.name)}</strong><em class="${run.conclusion === 'failure' ? 'failure' : run.conclusion === 'success' ? 'success' : ''}">${escapeHtml(run.conclusion.toUpperCase())}</em></div><p>${escapeHtml(run.event)} · ${escapeHtml(run.createdAt || 'UNKNOWN')} · ${run.jobs.length} jobs</p><a href="${safeExternalUrl(run.htmlUrl)}" target="_blank" rel="noreferrer" aria-label="Open GitHub run in a new tab">Open GitHub run (new tab) ↗</a></article>`).join('') || '<p class="empty">No workflow runs are available.</p>';
 }
 
 function renderReleases() {
-  document.querySelector('#release-list')!.innerHTML = dataset.releases.map((release) => `<article><span>${escapeHtml(release.publishedAt || 'UNKNOWN DATE')}</span><strong>${escapeHtml(release.tag)} · ${escapeHtml(release.name)}</strong><p>Commit: ${escapeHtml(release.commit)}</p><a href="${safeExternalUrl(release.url)}" target="_blank" rel="noreferrer">View release ↗</a></article>`).join('') || '<p class="empty">No releases are available.</p>';
+  document.querySelector('#release-list')!.innerHTML = dataset.releases.map((release) => `<article><span>${escapeHtml(release.publishedAt || 'UNKNOWN DATE')}</span><strong>${escapeHtml(release.tag)} · ${escapeHtml(release.name)}</strong><p>Commit: ${escapeHtml(release.commit)}</p><a href="${safeExternalUrl(release.url)}" target="_blank" rel="noreferrer" aria-label="View release in a new tab">View release (new tab) ↗</a></article>`).join('') || '<p class="empty">No releases are available.</p>';
 }
 
 function renderDataset() {

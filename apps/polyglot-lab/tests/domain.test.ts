@@ -25,6 +25,10 @@ describe('POLYGLOT LAB domain', () => {
     expect(blood?.execution).toBe('CODE WALKTHROUGH');
   });
 
+  it('rejects resource-unbounded visualization inputs', () => {
+    expect(() => bubbleSortSteps(Array.from({ length: 13 }, (_, index) => index))).toThrow();
+  });
+
   it('escapes user-entered hash keys', () => {
     expect(escapeHtml('<svg/onload=alert(1)>')).not.toContain('<svg');
   });

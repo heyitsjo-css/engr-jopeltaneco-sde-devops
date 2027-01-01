@@ -37,6 +37,7 @@ export interface SortStep {
 }
 
 export function bubbleSortSteps(input: number[]): SortStep[] {
+  if (input.length > 12) throw new Error('Sorting visualization accepts at most 12 values.');
   const values = [...input];
   const steps: SortStep[] = [{ values: [...values], comparing: null }];
   for (let i = 0; i < values.length - 1; i += 1) {
@@ -53,6 +54,7 @@ export function bubbleSortSteps(input: number[]): SortStep[] {
 }
 
 export function binarySearch(values: number[], target: number): number[] {
+  if (values.length > 500) throw new Error('Binary search accepts at most 500 values.');
   const sorted = [...values].sort((a, b) => a - b);
   const visited: number[] = [];
   let low = 0;
@@ -68,6 +70,7 @@ export function binarySearch(values: number[], target: number): number[] {
 }
 
 export function graphTraversal(start: string, graph: Record<string, string[]>): string[] {
+  if (Object.keys(graph).length > 100) throw new Error('Graph visualization accepts at most 100 nodes.');
   const visited = new Set<string>();
   const queue = [start];
   const order: string[] = [];
@@ -82,5 +85,6 @@ export function graphTraversal(start: string, graph: Record<string, string[]>): 
 }
 
 export function hashTableBuckets(keys: string[], bucketCount = 8): number[] {
+  if (keys.length > 50) throw new Error('Hash-table visualization accepts at most 50 keys.');
   return keys.map((key) => [...key].reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) >>> 0, 0) % bucketCount);
 }
