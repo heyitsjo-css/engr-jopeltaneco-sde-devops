@@ -33,7 +33,8 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
       <a href="#work">Work <span>01</span></a>
       <a href="#systems">Systems <span>02</span></a>
-      <a href="#about">About <span>03</span></a>
+      <a href="#devops">DevOps <span>03</span></a>
+      <a href="#about">About <span>04</span></a>
     </nav>
 
     <main id="top">
@@ -104,6 +105,7 @@
               <div><strong>5</strong><span>stores reconciled</span></div>
             </div>
             <div class="tags"><span>C# / .NET 8</span><span>SQL Server</span><span>HMAC-SHA256</span><span>Dapper</span></div>
+            <button class="case-link" type="button" data-project="storesync">Open engineering case study <span>↗</span></button>
           </div>
           <div class="feature-visual sync-visual" aria-hidden="true">
             <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div>
@@ -120,6 +122,7 @@
             <p>Permissioned airline disruption rebooking with policy gates, human approvals, append-only audit trails, and independent evaluations.</p>
             <div class="mini-stats"><strong>63.4%</strong><span>rebooked within policy</span><strong>0</strong><span>hard-rule violations</span></div>
             <div class="tags"><span>Python</span><span>FastAPI</span><span>Agentic AI</span></div>
+            <button class="case-link" type="button" data-project="reroute">Open engineering case study <span>↗</span></button>
           </article>
 
           <article class="project-card journi">
@@ -129,6 +132,7 @@
             <p>Deterministic Philippine trip planning with validated AI actions, local-first defaults, route optimization, and undo.</p>
             <div class="mini-stats"><strong>36</strong><span>tests passing</span><strong>~20</strong><span>validated actions</span></div>
             <div class="tags"><span>React 19</span><span>TypeScript</span><span>Zustand</span></div>
+            <button class="case-link" type="button" data-project="journi">Open engineering case study <span>↗</span></button>
           </article>
 
           <article class="project-card codebase">
@@ -138,6 +142,7 @@
             <p>Cited repository answers, hybrid retrieval, dependency graphs, and role-specific onboarding missions—all local.</p>
             <div class="mini-stats"><strong>3,108</strong><span>lines of TypeScript</span><strong>23</strong><span>tests passing</span></div>
             <div class="tags"><span>Node.js</span><span>SQLite</span><span>RAG</span></div>
+            <button class="case-link" type="button" data-project="codebase">Open engineering case study <span>↗</span></button>
           </article>
         </div>
         <div class="project-note">
@@ -168,9 +173,42 @@
         </div>
       </section>
 
+      <section class="section devops" id="devops">
+        <div class="section-heading">
+          <div><span class="kicker">03 / DEVOPS ENGINEERING</span><h2>Code is only useful<br /><span>when it runs well.</span></h2></div>
+          <p>I treat delivery, runtime, security, and recovery as one system—not separate handoffs. My strongest DevOps work has been making complex pipelines repeatable, measurable, and safe to operate.</p>
+        </div>
+        <div class="devops-grid">
+          <article class="devops-stage">
+            <span class="stage-index">01</span><span class="stage-label">BUILD & VERIFY</span>
+            <h3>Automate the boring<br />and the dangerous.</h3>
+            <p>Custom Azure DevOps dependency scanning across 300 projects and 7 solutions, with private-feed authentication and build-breaking update safeguards.</p>
+            <div class="stage-evidence"><strong>~12 min</strong><span>weekly scan cycle</span></div>
+          </article>
+          <article class="devops-stage">
+            <span class="stage-index">02</span><span class="stage-label">SHIP SAFELY</span>
+            <h3>Release behind<br />explicit gates.</h3>
+            <p>Containerized services, CI/CD workflows, controlled test environments, staged dependency updates, and deployment artifacts that can be traced back to source.</p>
+            <div class="stage-evidence"><strong>7</strong><span>solutions covered</span></div>
+          </article>
+          <article class="devops-stage">
+            <span class="stage-index">03</span><span class="stage-label">RUN & OBSERVE</span>
+            <h3>Measure the<br />operating reality.</h3>
+            <p>Production diagnosis across Splunk, Dynatrace, ServiceNow, Grafana, Azure, and AKS. Tuned HPA and memory requests from observed workload behavior.</p>
+            <div class="stage-evidence"><strong>900–1000 → 500–600 MB</strong><span>pod memory usage</span></div>
+          </article>
+          <article class="devops-stage">
+            <span class="stage-index">04</span><span class="stage-label">SECURE & RECOVER</span>
+            <h3>Make the unsafe<br />path harder.</h3>
+            <p>SDL reviews, CVE triage, dependency remediation, secure logging, and incident-ready runbooks. Security is enforced throughout delivery rather than added at the end.</p>
+            <div class="stage-evidence"><strong>17 → 0</strong><span>open findings in first pipeline run</span></div>
+          </article>
+        </div>
+      </section>
+
       <section class="section about" id="about">
         <div class="about-copy">
-          <span class="kicker">03 / BEHIND THE SYSTEMS</span>
+          <span class="kicker">04 / BEHIND THE SYSTEMS</span>
           <h2>Engineering with<br /><span>intent and ownership.</span></h2>
           <p>I’m Jopel, a Software Development Engineer and Team Security Champion in the Philippines. I work across C#/.NET, Python, TypeScript, cloud infrastructure, observability, and agentic AI—usually at the point where product ambition meets operational reality.</p>
           <p>My approach: understand the system, make the unsafe path difficult, automate the repeatable, measure the outcome, and leave the next engineer with something they can trust.</p>
@@ -187,6 +225,19 @@
         <a href="mailto:engr.jopeltaneco.dev.cpe@gmail.com" class="contact-link">engr.jopeltaneco.dev.cpe@gmail.com <span>↗</span></a>
       </section>
     </main>
+
+    <dialog class="case-dialog" aria-labelledby="case-title">
+      <button class="dialog-close" type="button" aria-label="Close case study">×</button>
+      <span class="dialog-kicker" id="case-kicker"></span>
+      <h2 id="case-title"></h2>
+      <p class="dialog-summary" id="case-summary"></p>
+      <div class="dialog-grid">
+        <div><span>ENGINEERING DECISION</span><p id="case-decision"></p></div>
+        <div><span>PROOF / OUTCOME</span><p id="case-proof"></p></div>
+      </div>
+      <div class="dialog-stack"><span>TECHNOLOGY SURFACE</span><div id="case-stack"></div></div>
+      <p class="dialog-disclaimer">Private repository / employer-confidential work. The public view describes decisions and outcomes without exposing source or internal identifiers.</p>
+    </dialog>
 
     <footer>
       <div class="brand"><span class="brand-mark">JT</span><span>Jopel Taneco</span></div>

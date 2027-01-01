@@ -73,7 +73,70 @@ const navObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-25% 0px -65% 0px' });
 
-document.querySelectorAll('#work, #systems, #about').forEach((section) => navObserver.observe(section));
+    document.querySelectorAll('#work, #systems, #devops, #about').forEach((section) => navObserver.observe(section));
+
+    const caseStudies = {
+      storesync: {
+        kicker: 'PERSONAL PROJECT · DEC 2026',
+        title: 'StoreSync',
+        summary: 'A POS settlement system for an unreliable, partially automated retail chain: older stores submit XML/CSV files, newer tills post signed API requests, and every day must reconcile before money reaches ERP or bank.',
+        decision: 'I separated ingestion, validation, settlement, and export. Settlement is set-based in SQL Server, then independently recomputed in C# before posting. Duplicate and conflicting submissions are handled deterministically.',
+        proof: '57 automated tests passing; demo reconciliation covered 897 transactions across five stores. Two exception paths were held for review rather than posted.',
+        stack: ['C# / .NET 8', 'ASP.NET Core', 'SQL Server', 'HMAC-SHA256', 'Dapper', 'xUnit']
+      },
+      reroute: {
+        kicker: 'AI ENGINEERING PROTOTYPE · 2026',
+        title: 'Reroute',
+        summary: 'An airline disruption rebooking agent constrained to typed tools, policy checks, human approval, and an append-only audit trail.',
+        decision: 'The model can recommend, but not bypass policy. A separate policy engine and tool gate decide what may execute, and every approval or rejection is recorded.',
+        proof: 'All 16 evaluation scenarios passed with zero hard-rule violations; 71 automated tests passed. The demo rebooked 63.4% within policy and held sensitive cases for human decision.',
+        stack: ['Python 3.12', 'FastAPI', 'Pydantic', 'pytest', 'Typed tools', 'Audit logging']
+      },
+      journi: {
+        kicker: 'MOBILE-FIRST PWA · 2026',
+        title: 'Journi',
+        summary: 'A Philippines trip planner that combines deterministic route optimization with constrained AI actions and local-first privacy.',
+        decision: 'The built-in rule parser is the default. Hosted or local models are opt-in, and model output is validated against a fixed action set before the UI can apply it.',
+        proof: '36 tests passing, with deterministic day grouping, opening-hours handling, route loops, cost estimates, flight-time constraints, undo, and a no-model local mode.',
+        stack: ['React 19', 'TypeScript', 'Zustand', 'Leaflet', 'Vite PWA', 'Vitest']
+      },
+      codebase: {
+        kicker: 'LOCAL-FIRST DEVELOPER TOOL · 2026',
+        title: 'Codebase Onboarding Agent',
+        summary: 'A repository understanding tool that indexes only an explicitly configured workspace and answers from cited local excerpts.',
+        decision: 'Retrieval combines lexical and optional vector search; generated answers can only cite retrieved excerpts. Import relationships become role-specific onboarding missions.',
+        proof: '23 tests passing and 3,108 lines of TypeScript. The working slice indexes files, symbols, chunks, and import relationships locally.',
+        stack: ['TypeScript', 'Node.js', 'Fastify', 'SQLite', 'Zod', 'Docker']
+      }
+    };
+
+    const dialog = document.querySelector('.case-dialog');
+    const dialogClose = document.querySelector('.dialog-close');
+
+    document.querySelectorAll('[data-project]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const study = caseStudies[button.dataset.project];
+        if (!study) return;
+        document.querySelector('#case-kicker').textContent = study.kicker;
+        document.querySelector('#case-title').textContent = study.title;
+        document.querySelector('#case-summary').textContent = study.summary;
+        document.querySelector('#case-decision').textContent = study.decision;
+        document.querySelector('#case-proof').textContent = study.proof;
+        document.querySelector('#case-stack').replaceChildren(...study.stack.map((item) => {
+          const tag = document.createElement('span');
+          tag.textContent = item;
+          return tag;
+        }));
+        dialog.showModal();
+        document.body.classList.add('dialog-open');
+      });
+    });
+
+    dialogClose.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
 
 const terminal = document.querySelector('.hero-terminal');
 if (!reducedMotion.matches && terminal) {
