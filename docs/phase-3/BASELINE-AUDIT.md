@@ -16,8 +16,8 @@ Date: 2027-01-01
 | Feature | Classification | Evidence |
 |---|---|---|
 | Portfolio build/lint/typecheck | VERIFIED WORKING | Local commands and GitHub Actions |
-| Portfolio static Pages deployment | IMPLEMENTED BUT UNVERIFIED | Base-path asset issue found during browser audit |
-| Portfolio application links | IMPLEMENTED BUT UNVERIFIED | Relative links present; live browser verification pending |
+| Portfolio static Pages deployment | VERIFIED WORKING | Repository base path and asset prefix configured; live browser asset load verified |
+| Portfolio application links | VERIFIED WORKING | Live root and independent app URLs verified; browser automation passed |
 | TRACEFORGE metrics, traces, logs, health | IMPLEMENTED BUT UNVERIFIED | Domain tests pass; browser interaction pending |
 | TRACEFORGE JSON import | IMPLEMENTED BUT UNVERIFIED | Browser import error path pending |
 | VULNSCOPE SBOM parsing | VERIFIED WORKING | 5 domain tests |
@@ -28,13 +28,14 @@ Date: 2027-01-01
 | Blood browser execution | NOT IMPLEMENTED | Official repository identifies pre-release research compiler; correctly labeled code walkthrough |
 | Independent CI workflows | VERIFIED WORKING | Workflow files and prior run history |
 | Security headers | PARTIALLY IMPLEMENTED | Static Pages cannot configure arbitrary response headers |
-| Browser E2E coverage | NOT IMPLEMENTED | Playwright not yet configured |
-| Performance/accessibility measurement | NOT IMPLEMENTED | No formal Lighthouse or automated accessibility report |
+| Browser E2E coverage | VERIFIED WORKING | 7 Playwright tests execute against the production static build |
+| Performance measurement | PARTIALLY IMPLEMENTED | Resource timing measured; Lighthouse scores not claimed |
+| Accessibility measurement | PARTIALLY IMPLEMENTED | Keyboard focus/mobile overflow tests exist; manual screen-reader audit remains |
 
 ## Highest-priority findings
 
-1. Next.js assets were resolving to the GitHub Pages domain root, causing 404s. Fixed with repository `basePath` and `assetPrefix`; live verification is required after deployment.
+1. Next.js assets were resolving to the GitHub Pages domain root, causing 404s. Fixed with repository `basePath` and `assetPrefix`; live browser verification passed after deployment.
 2. Imported/untrusted strings were rendered through `innerHTML` in several applications. Escaping and external URL validation were added.
 3. File imports lacked size limits. Five-megabyte limits were added to TRACEFORGE and VULNSCOPE.
-4. Browser E2E, accessibility, and performance baselines are absent.
+4. Browser E2E and basic mobile/performance baselines now exist. Manual screen-reader and formal Lighthouse audits remain.
 5. Static hosting cannot provide custom security response headers or backend isolation. Security controls must be implemented in application code and documented.
