@@ -77,7 +77,7 @@ const navObserver = new IntersectionObserver((entries) => {
 
     const caseStudies = {
       storesync: {
-        kicker: 'PERSONAL PROJECT · DEC 2026',
+        kicker: 'PERSONAL PROJECT · DECEMBER 2026 · SYNTHETIC DATA',
         title: 'StoreSync',
         summary: 'A POS settlement system for an unreliable, partially automated retail chain: older stores submit XML/CSV files, newer tills post signed API requests, and every day must reconcile before money reaches ERP or bank.',
         decision: 'I separated ingestion, validation, settlement, and export. Settlement is set-based in SQL Server, then independently recomputed in C# before posting. Duplicate and conflicting submissions are handled deterministically.',
@@ -85,7 +85,7 @@ const navObserver = new IntersectionObserver((entries) => {
         stack: ['C# / .NET 8', 'ASP.NET Core', 'SQL Server', 'HMAC-SHA256', 'Dapper', 'xUnit']
       },
       reroute: {
-        kicker: 'AI ENGINEERING PROTOTYPE · 2026',
+        kicker: 'AI ENGINEERING PROTOTYPE · NOVEMBER 2026 · FICTIONAL CARRIER',
         title: 'Reroute',
         summary: 'An airline disruption rebooking agent constrained to typed tools, policy checks, human approval, and an append-only audit trail.',
         decision: 'The model can recommend, but not bypass policy. A separate policy engine and tool gate decide what may execute, and every approval or rejection is recorded.',
@@ -93,7 +93,7 @@ const navObserver = new IntersectionObserver((entries) => {
         stack: ['Python 3.12', 'FastAPI', 'Pydantic', 'pytest', 'Typed tools', 'Audit logging']
       },
       journi: {
-        kicker: 'MOBILE-FIRST PWA · 2026',
+        kicker: 'FEATURE-COMPLETE PWA · NOT YET DEPLOYED',
         title: 'Journi',
         summary: 'A Philippines trip planner that combines deterministic route optimization with constrained AI actions and local-first privacy.',
         decision: 'The built-in rule parser is the default. Hosted or local models are opt-in, and model output is validated against a fixed action set before the UI can apply it.',
@@ -101,7 +101,7 @@ const navObserver = new IntersectionObserver((entries) => {
         stack: ['React 19', 'TypeScript', 'Zustand', 'Leaflet', 'Vite PWA', 'Vitest']
       },
       codebase: {
-        kicker: 'LOCAL-FIRST DEVELOPER TOOL · 2026',
+        kicker: 'WORKING LOCAL-FIRST DEVELOPER TOOL',
         title: 'Codebase Onboarding Agent',
         summary: 'A repository understanding tool that indexes only an explicitly configured workspace and answers from cited local excerpts.',
         decision: 'Retrieval combines lexical and optional vector search; generated answers can only cite retrieved excerpts. Import relationships become role-specific onboarding missions.',
