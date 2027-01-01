@@ -2,10 +2,18 @@ import { expect, test } from '@playwright/test';
 
 test('portfolio loads and exposes all independent products', async ({ page }) => {
   await page.goto('/engr-jopeltaneco-sde-devops/');
-  await expect(page.getByRole('heading', { name: /Systems that survive production/i })).toBeVisible();
-  for (const name of ['Telemetry', 'Vulnerabilities', 'CI/CD', 'Polyglot Lab']) {
+  await expect(page.getByRole('heading', { name: /Jopel Taneco/i })).toBeVisible();
+  for (const name of ['TRACEFORGE', 'VULNSCOPE', 'PIPELINE CONTROL', 'POLYGLOT LAB']) {
     await expect(page.getByRole('link', { name: new RegExp(name, 'i') })).toBeVisible();
   }
+});
+
+test('editorial destinations load and architecture interaction works', async ({ page }) => {
+  await page.goto('/engr-jopeltaneco-sde-devops/architecture');
+  await expect(page.getByRole('heading', { name: /Architecture Studio/i })).toBeVisible();
+  await page.getByRole('tab', { name: 'SECURITY VIEW' }).click();
+  await page.getByRole('button', { name: /VULNSCOPE/i }).click();
+  await expect(page.locator('.architecture-inspector')).toContainText('No arbitrary file execution');
 });
 
 test('TRACEFORGE filters metrics and searches traces', async ({ page }) => {
@@ -64,4 +72,15 @@ test('production shell exposes measured resource timing', async ({ page }) => {
   console.log(`Performance timing: ${JSON.stringify(timing)}`);
   expect(timing.domContentLoaded).toBeGreaterThanOrEqual(0);
   expect(timing.resourceCount).toBeGreaterThan(0);
+});
+
+test('captures responsive redesign evidence', async ({ page }) => {
+  for (const width of [1440, 1280, 768, 390]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.goto('/engr-jopeltaneco-sde-devops/');
+    await page.screenshot({
+      path: `docs/screenshots/home-${width}.png`,
+      fullPage: true,
+    });
+  }
 });

@@ -24,9 +24,23 @@ createServer(async (request, response) => {
     if (!filePath.startsWith(root)) throw new Error('Invalid path');
     let resolved = filePath;
     try {
-      if ((await stat(resolved)).isDirectory()) resolved = join(resolved, 'index.html');
+      if ((await stat(resolved)).isDirectory()) {
+        const directoryIndex = join(resolved, 'index.html');
+        try {
+          await stat(directoryIndex);
+          resolved = directoryIndex;
+        } catch {
+          resolved = `${filePath}.html`;
+          await stat(resolved);
+        }
+      }
     } catch {
-      resolved = join(root, '404.html');
+      try {
+        resolved = `${filePath}.html`;
+        await stat(resolved);
+      } catch {
+        resolved = join(root, '404.html');
+      }
     }
     const content = await readFile(resolved);
     response.writeHead(200, { 'Content-Type': types[extname(resolved)] ?? 'application/octet-stream' });
