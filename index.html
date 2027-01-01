@@ -207,9 +207,85 @@
         </div>
       </section>
 
+      <section class="section frontier" id="frontier">
+        <div class="section-heading">
+          <div><span class="kicker">04 / CONTINUOUS CRAFT</span><h2>Learning fast.<br /><span>Engineering deliberately.</span></h2></div>
+          <p>My core production stack is C#/.NET, Python, TypeScript, Azure, Docker, Kubernetes, and application security. I’m actively expanding into systems and runtime technologies through small, testable experiments—without presenting exploration as production ownership.</p>
+        </div>
+        <div class="frontier-layout">
+          <aside class="frontier-sidebar">
+            <span>CURRENT FRONTIER</span>
+            <div class="language-ledger">
+              <div><strong>Rust</strong><small>SYSTEMS / MEMORY SAFETY</small><em>EXPLORING</em></div>
+              <div><strong>Go</strong><small>CONCURRENT SERVICES</small><em>EXPLORING</em></div>
+              <div><strong>Bun</strong><small>FAST JAVASCRIPT TOOLING</small><em>EXPLORING</em></div>
+              <div><strong>WebAssembly</strong><small>PORTABLE COMPUTE</small><em>EXPLORING</em></div>
+            </div>
+            <p>These entries represent current hands-on exploration, not inherited employer production experience.</p>
+          </aside>
+          <div class="playground">
+            <div class="playground-head"><div><span>INTERACTIVE ENGINEERING LAB</span><h3>Try a control, inspect the result.</h3></div><b>NO AI · CLIENT-SIDE JS</b></div>
+            <div class="lab-tabs" role="tablist" aria-label="Engineering playground apps">
+              <button type="button" role="tab" aria-selected="true" data-lab="contract">API contract</button>
+              <button type="button" role="tab" aria-selected="false" data-lab="risk">Risk gate</button>
+              <button type="button" role="tab" aria-selected="false" data-lab="budget">SLO budget</button>
+            </div>
+            <div class="lab-panel active" id="lab-contract" role="tabpanel">
+              <div class="lab-copy"><span>SCHEMA-FIRST API CHECK</span><h4>Validate a payment request</h4><p>A deterministic browser app checks required fields and types before a request reaches a service.</p></div>
+              <div class="contract-demo">
+                <label for="contract-input">JSON request</label>
+                <textarea id="contract-input" spellcheck="false">{
+  "orderId": "ORD-1042",
+  "amount": 129.50,
+  "currency": "PHP"
+}</textarea>
+                <button type="button" id="contract-run">Validate contract <span>↗</span></button>
+                <output id="contract-output" aria-live="polite">Ready for validation.</output>
+              </div>
+            </div>
+            <div class="lab-panel" id="lab-risk" role="tabpanel" hidden>
+              <div class="lab-copy"><span>CHANGE SAFETY POLICY</span><h4>Would this release pass?</h4><p>Enter dependency findings; the gate applies explicit severity policy instead of hiding risk.</p></div>
+              <div class="risk-demo">
+                <label>Critical <input id="risk-critical" type="number" min="0" value="0"></label>
+                <label>High <input id="risk-high" type="number" min="0" value="1"></label>
+                <label>Medium <input id="risk-medium" type="number" min="0" value="4"></label>
+                <button type="button" id="risk-run">Evaluate release <span>↗</span></button>
+                <output id="risk-output" aria-live="polite">Policy: block Critical or High findings.</output>
+              </div>
+            </div>
+            <div class="lab-panel" id="lab-budget" role="tabpanel" hidden>
+              <div class="lab-copy"><span>RELIABILITY ECONOMICS</span><h4>Turn an SLO into a budget</h4><p>Choose an availability target and period to see the allowed downtime—before an incident consumes it.</p></div>
+              <div class="budget-demo">
+                <label for="slo-target">Availability target</label>
+                <select id="slo-target"><option value="99.9">99.9%</option><option value="99.95">99.95%</option><option value="99.99">99.99%</option></select>
+                <label for="slo-period">Period</label>
+                <select id="slo-period"><option value="30">30 days</option><option value="90">90 days</option><option value="365">365 days</option></select>
+                <button type="button" id="budget-run">Calculate budget <span>↗</span></button>
+                <output id="budget-output" aria-live="polite">Select a target to calculate allowed downtime.</output>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section principles" id="principles">
+        <div class="section-heading">
+          <div><span class="kicker">05 / ARCHITECTURE PRINCIPLES</span><h2>Every design decision<br /><span>has a boundary.</span></h2></div>
+          <p>Good architecture makes the safe path obvious, failure modes explicit, and operational ownership visible. These principles guide how I build and review systems.</p>
+        </div>
+        <div class="principle-grid">
+          <article><span>01</span><h3>Fail safe, not silently.</h3><p>Invalid input, unavailable dependencies, and unsafe transitions stop progress or preserve the last known-good state.</p></article>
+          <article><span>02</span><h3>Observability is a requirement.</h3><p>Health, latency, error, deployment, and dependency signals must explain user impact—not merely fill dashboards.</p></article>
+          <article><span>03</span><h3>Least privilege everywhere.</h3><p>Identity, network, secrets, build permissions, and environment access are narrow, reviewed, and traceable.</p></article>
+          <article><span>04</span><h3>Prove change before promotion.</h3><p>Tests, policy checks, deterministic builds, and post-deploy validation precede trust in a release.</p></article>
+          <article><span>05</span><h3>Make recovery executable.</h3><p>Rollback, rerun, replay, and restore procedures are designed, documented, and validated—not assumed.</p></article>
+          <article><span>06</span><h3>Architecture explains trade-offs.</h3><p>Boundaries, invariants, data ownership, and failure behavior are written down so the next engineer can reason about change.</p></article>
+        </div>
+      </section>
+
       <section class="section ops-lab" id="ops-lab">
         <div class="section-heading">
-          <div><span class="kicker">04 / OPERATING LAB</span><h2>Engineering controls<br /><span>you can inspect.</span></h2></div>
+          <div><span class="kicker">06 / OPERATING LAB</span><h2>Engineering controls<br /><span>you can inspect.</span></h2></div>
           <p>An interactive operating model for the controls I build: delivery gates, vulnerability policy, telemetry, and incident recovery. The scenarios are clearly labeled demo data—not production telemetry.</p>
         </div>
         <div class="ops-console">
@@ -282,7 +358,7 @@
 
       <section class="section about" id="about">
         <div class="about-copy">
-          <span class="kicker">04 / BEHIND THE SYSTEMS</span>
+          <span class="kicker">07 / BEHIND THE SYSTEMS</span>
           <h2>Engineering with<br /><span>intent and ownership.</span></h2>
           <p>I’m Jopel, a Software Development Engineer and Team Security Champion in the Philippines. I work across C#/.NET, Python, TypeScript, Azure, AKS, Azure DevOps, Docker, observability, application security, and agentic AI—usually at the point where product ambition meets operational reality.</p>
           <p>My approach: understand the system, make the unsafe path difficult, automate the repeatable, measure the outcome, and leave the next engineer with something they can trust.</p>

@@ -194,3 +194,54 @@ document.querySelectorAll('[data-step]').forEach((button) => {
   });
 });
 
+const labTabs = document.querySelectorAll('[data-lab]');
+const labPanels = document.querySelectorAll('.lab-panel');
+
+labTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    labTabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+    labPanels.forEach((panel) => {
+      const active = panel.id === `lab-${tab.dataset.lab}`;
+      panel.hidden = !active;
+      panel.classList.toggle('active', active);
+    });
+  });
+});
+
+document.querySelector('#contract-run').addEventListener('click', () => {
+  const output = document.querySelector('#contract-output');
+  try {
+    const request = JSON.parse(document.querySelector('#contract-input').value);
+    const errors = [];
+    if (typeof request.orderId !== 'string' || !request.orderId.trim()) errors.push('orderId must be a non-empty string');
+    if (typeof request.amount !== 'number' || !Number.isFinite(request.amount) || request.amount <= 0) errors.push('amount must be a positive number');
+    if (typeof request.currency !== 'string' || !/^PHP|USD|EUR$/.test(request.currency)) errors.push('currency must be PHP, USD, or EUR');
+    output.textContent = errors.length ? `REJECTED · ${errors.join('; ')}` : 'ACCEPTED · orderId, amount, and currency satisfy the contract.';
+    output.dataset.state = errors.length ? 'rejected' : 'accepted';
+  } catch {
+    output.textContent = 'REJECTED · Invalid JSON. Correct the request and validate again.';
+    output.dataset.state = 'rejected';
+  }
+});
+
+document.querySelector('#risk-run').addEventListener('click', () => {
+  const critical = Number(document.querySelector('#risk-critical').value) || 0;
+  const high = Number(document.querySelector('#risk-high').value) || 0;
+  const medium = Number(document.querySelector('#risk-medium').value) || 0;
+  const output = document.querySelector('#risk-output');
+  const blocked = critical > 0 || high > 0;
+  output.textContent = blocked
+    ? `BLOCKED · ${critical} Critical + ${high} High finding(s); remediation required before release.`
+    : `PASS · No Critical or High findings. ${medium} Medium finding(s) remain tracked.`;
+  output.dataset.state = blocked ? 'rejected' : 'accepted';
+});
+
+document.querySelector('#budget-run').addEventListener('click', () => {
+  const target = Number(document.querySelector('#slo-target').value);
+  const period = Number(document.querySelector('#slo-period').value);
+  const allowedMinutes = period * 24 * 60 * (1 - target / 100);
+  const output = document.querySelector('#budget-output');
+  output.textContent = `${target}% over ${period} days permits ${allowedMinutes.toFixed(1)} minutes of downtime (${(allowedMinutes / 60).toFixed(2)} hours).`;
+  output.dataset.state = 'accepted';
+});
+
