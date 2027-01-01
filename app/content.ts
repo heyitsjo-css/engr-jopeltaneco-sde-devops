@@ -11,6 +11,9 @@ export type Project = {
   evidence: string[];
   limitations: string;
   concepts: string[];
+  domains: string[];
+  technologies: string[];
+  appHref?: string;
 };
 
 export const projects: Project[] = [
@@ -27,6 +30,8 @@ export const projects: Project[] = [
     evidence: ['1,689 lines of application code', '615 lines of tests', '185-line SQL schema', '6 commits', '57 automated tests passing'],
     limitations: 'The Oracle exporter compiles but was not verified against a live Oracle database. The demonstration uses the CSV exporter.',
     concepts: ['HMAC authentication', 'Replay protection', 'Idempotency', 'SQL reconciliation', 'AES-256-GCM', 'Failure-path testing'],
+    domains: ['Backend engineering', 'Application security', 'Systems programming', 'Testing'],
+    technologies: ['C#', '.NET', 'SQL'],
   },
   {
     slug: 'reroute',
@@ -41,6 +46,8 @@ export const projects: Project[] = [
     evidence: ['1,624 lines of application code', '555 lines of tests', '71 automated tests', '16 evaluation scenarios', '0 hard-rule violations in documented evaluations'],
     limitations: 'Fictional passenger outcomes and percentages describe the demo only. The prototype is not connected to an airline system.',
     concepts: ['Tool calling', 'Human-in-the-loop', 'Deterministic policy gates', 'Bounded autonomy', 'Audit trails', 'Evaluation engineering'],
+    domains: ['AI systems', 'Backend engineering', 'Testing'],
+    technologies: ['Python'],
   },
   {
     slug: 'journi',
@@ -55,6 +62,8 @@ export const projects: Project[] = [
     evidence: ['36 documented passing tests', 'About 20 validated assistant actions', 'Local-first default execution'],
     limitations: 'The project is feature-complete but not deployed.',
     concepts: ['Local-first AI', 'Validated actions', 'Constraint programming', 'PWA architecture', 'State management'],
+    domains: ['Frontend engineering', 'AI systems', 'Systems programming'],
+    technologies: ['React', 'TypeScript'],
   },
   {
     slug: 'codebase-onboarding',
@@ -69,6 +78,8 @@ export const projects: Project[] = [
     evidence: ['3,108 lines of TypeScript', '23 documented tests', 'Example run: 50 files', '81 searchable chunks', '123 import relationships'],
     limitations: 'Generated answers are disabled without a configured model; indexing, retrieval, graph, and missions remain local.',
     concepts: ['BM25', 'Vector search', 'Cited RAG', 'Dependency graphs', 'Local-first AI', 'Static analysis'],
+    domains: ['AI systems', 'Backend engineering', 'Systems programming'],
+    technologies: ['TypeScript'],
   },
   {
     slug: 'rag-documentation',
@@ -83,6 +94,8 @@ export const projects: Project[] = [
     evidence: ['Backend complete', 'Offline test suite', 'Cited answer or not-found requirement'],
     limitations: 'Frontend and deployment remain in progress.',
     concepts: ['RAG', 'Embeddings', 'Vector databases', 'Prompt injection defense', 'Similarity thresholds', 'Citation grounding'],
+    domains: ['AI systems', 'Backend engineering'],
+    technologies: ['Python', 'React', 'TypeScript'],
   },
   {
     slug: 'praxisgraph',
@@ -97,6 +110,8 @@ export const projects: Project[] = [
     evidence: ['Working inventory slice', 'Strict mypy', 'Ruff', 'Architecture tests', 'Windows/Linux CI'],
     limitations: 'Pre-alpha; the working slice is limited and no claim of full repository understanding is made.',
     concepts: ['Static analysis', 'Evidence modeling', 'Fail-closed traversal', 'Fact versus inference', 'Bounded AI synthesis'],
+    domains: ['AI systems', 'Systems programming', 'Architecture'],
+    technologies: ['Python'],
   },
 ];
 
@@ -141,6 +156,8 @@ export const employerProjects: Project[] = [
     evidence: ['Sole developer and operator', '137 commits', '183 backend tests', '88 frontend tests', '10 architecture decision records', '78 tasks closed with validation notes'],
     limitations: 'Internal code, identifiers, customers, URLs, and employer architecture details are omitted.',
     concepts: ['Last-known-good data', 'Allow-listed deep links', 'Polling and timeouts', 'Clean Architecture', 'CSP', 'Audit history'],
+    domains: ['Frontend engineering', 'Backend engineering', 'Architecture', 'Application security', 'DevOps'],
+    technologies: ['TypeScript', '.NET', 'Azure', 'Docker'],
   },
   {
     slug: 'ndc-studio',
@@ -155,6 +172,8 @@ export const employerProjects: Project[] = [
     evidence: ['Sole developer', 'Approximately 14,400 lines of C#/Razor', '106 files', '53 unit test methods', 'Eight documented commits'],
     limitations: 'Public screenshots are mock-ups with sample data. Employer code and internal identifiers remain private.',
     concepts: ['Roslyn static analysis', 'Worker-process isolation', 'Dynamic forms', 'Environment allow-listing', 'Secure credentials', 'Execution limits'],
+    domains: ['Backend engineering', 'Systems programming', 'Architecture', 'Application security', 'Testing'],
+    technologies: ['C#', '.NET', 'Azure', 'Docker'],
   },
 ];
 

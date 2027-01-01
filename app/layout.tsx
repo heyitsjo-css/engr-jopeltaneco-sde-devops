@@ -19,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/experience">Experience</Link>
             <Link href="/projects">Projects</Link>
             <Link href="/concepts">Concepts</Link>
+            <Link href="/walkthroughs">Walkthroughs</Link>
             <Link href="/architecture">Architecture</Link>
             <Link href="/credentials">Credentials</Link>
           </nav>

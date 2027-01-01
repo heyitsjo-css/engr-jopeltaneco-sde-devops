@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { projects as personalProjects, employerProjects } from '../content';
+import ProjectExplorer from './ProjectExplorer';
 
 export default function ProjectsPage() {
   return (
@@ -9,14 +8,7 @@ export default function ProjectsPage() {
         <h1>Project<br /><em>record.</em></h1>
         <p>Eight projects, each with a documented problem, architecture, implementation decision, evidence, status, and limitation.</p>
       </div>
-      <section className="project-inventory">
-        <h2>Employer engineering · anonymized</h2>
-        {employerProjects.map((project) => <Link className="inventory-row" href={`/work/${project.slug}`} key={project.slug}><strong>{project.name}</strong><span>{project.status}</span><p>{project.summary}</p><b>CASE STUDY ↗</b></Link>)}
-      </section>
-      <section className="project-inventory">
-        <h2>Independent projects</h2>
-        {personalProjects.map((project) => <Link className="inventory-row" href={`/work/${project.slug}`} key={project.slug}><strong>{project.name}</strong><span>{project.status}</span><p>{project.summary}</p><b>CASE STUDY ↗</b></Link>)}
-      </section>
+      <ProjectExplorer />
     </main>
   );
 }

@@ -19,6 +19,20 @@ test('editorial destinations load and architecture interaction works', async ({ 
   await expect(page.locator('.architecture-inspector')).toContainText('No arbitrary file execution');
 });
 
+test('project discovery filters evidence-led case studies', async ({ page }) => {
+  await page.goto('/engr-jopeltaneco-sde-devops/projects');
+  await page.locator('input[placeholder*="Search"]').fill('StoreSync');
+  await expect(page.locator('.filter-count')).toHaveText('1 project shown');
+  await expect(page.locator('.inventory-row')).toContainText('StoreSync');
+});
+
+test('interactive engineering walkthroughs expose decision stages', async ({ page }) => {
+  await page.goto('/engr-jopeltaneco-sde-devops/walkthroughs');
+  await page.getByRole('tab', { name: 'Reroute AI decision governance' }).click();
+  await page.getByRole('button', { name: /HUMAN APPROVAL/i }).click();
+  await expect(page.locator('.walkthrough-detail')).toContainText('duty-manager approval');
+});
+
 test('TRACEFORGE filters metrics and searches traces', async ({ page }) => {
   await page.goto('/apps/traceforge/index.html');
   await expect(page.getByRole('heading', { name: /Trace the impact/i })).toBeVisible();

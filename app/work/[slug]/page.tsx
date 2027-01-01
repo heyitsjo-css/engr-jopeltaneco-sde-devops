@@ -29,6 +29,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <article><span>ARCHITECTURE</span><ol>{project.architecture.map((item) => <li key={item}>{item}</li>)}</ol></article>
         <article><span>TECHNICAL DECISIONS</span><ul>{project.decisions.map((item) => <li key={item}>{item}</li>)}</ul></article>
       </section>
+      <section className="evidence-viewer">
+        <p className="section-label">CLAIM → IMPLEMENTATION → EVIDENCE → VERIFICATION → LIMITATION</p>
+        <div>
+          <article><span>CLAIM</span><h2>{project.summary}</h2></article>
+          <article><span>IMPLEMENTATION</span><p>{project.architecture.join(' · ')}</p></article>
+          <article><span>EVIDENCE</span><p>{project.evidence.join(' · ')}</p></article>
+          <article><span>VERIFICATION</span><p>Automated tests, build checks, source review, and explicit status labels are preserved in this portfolio record.</p></article>
+          <article><span>LIMITATION</span><p>{project.limitations}</p></article>
+        </div>
+      </section>
+      <section className="source-evidence">
+        <p className="section-label">SOURCE ARTIFACTS</p>
+        <p>
+          Primary evidence: <b>ProjectAndWorks_Jopel_Taneco.pdf</b> and <b>Engr_Jopel_Taneco_Resume_2026_SDE.pdf</b>.
+          Internal employer source and confidential screenshots are intentionally not published. Representative screenshots are labelled as mock-ups; deployed public frontends are linked through the Engineering Workbench.
+        </p>
+        <Link href="/walkthroughs">Explore implementation walkthroughs ↗</Link>
+      </section>
       <section className="project-limitations"><span>LIMITATIONS</span><p>{project.limitations}</p></section>
       <section className="concept-links"><span>RELATED ENGINEERING CONCEPTS</span><div>{project.concepts.map((item) => <Link href="/concepts" key={item}>{item}</Link>)}</div></section>
       <Link className="back-link" href="/#work">← Return to selected work</Link>

@@ -12,7 +12,7 @@ const nodes = [
 
 export default function ArchitectureStudio() {
   const [active, setActive] = useState(nodes[0]);
-  const [view, setView] = useState<'context' | 'security' | 'failure'>('context');
+  const [view, setView] = useState<'context' | 'container' | 'component' | 'sequence' | 'data-flow' | 'security' | 'trust' | 'failure'>('context');
 
   return (
     <section className="studio-page">
@@ -22,7 +22,7 @@ export default function ArchitectureStudio() {
         <p>Select a component to inspect its responsibility, interface, security boundary, and failure behavior. This is a read-only model, not live production telemetry.</p>
       </div>
       <div className="architecture-toolbar" role="tablist" aria-label="Architecture lens">
-        {(['context', 'security', 'failure'] as const).map((item) => (
+        {(['context', 'container', 'component', 'sequence', 'data-flow', 'security', 'trust', 'failure'] as const).map((item) => (
           <button key={item} role="tab" aria-selected={view === item} onClick={() => setView(item)}>
             {item.toUpperCase()} VIEW
           </button>
@@ -51,8 +51,8 @@ export default function ArchitectureStudio() {
           <h2>{active.label}</h2>
           <span className="inspector-type">{active.type}</span>
           <dl>
-            <dt>{view === 'context' ? 'RESPONSIBILITY' : view === 'security' ? 'SECURITY CONSIDERATION' : 'FAILURE BEHAVIOR'}</dt>
-            <dd>{view === 'context' ? active.detail : view === 'security' ? active.security : active.failure}</dd>
+            <dt>{view === 'context' || view === 'container' || view === 'component' ? 'RESPONSIBILITY' : view === 'sequence' || view === 'data-flow' ? 'INTERACTION' : view === 'trust' ? 'SECURITY CONSIDERATION' : 'FAILURE BEHAVIOR'}</dt>
+            <dd>{view === 'context' ? active.detail : view === 'container' ? `${active.label} is an independently buildable static/browser container with an explicit public entry point.` : view === 'component' ? `${active.label} owns one bounded responsibility and exposes only the interfaces shown in the project record.` : view === 'sequence' ? 'Input is validated at the boundary, transformed by the owning component, and returned or retained as an explicit state.' : view === 'data-flow' ? 'Data flows from the public entry point into browser or API adapters, then into validated domain logic and explicit evidence output.' : view === 'security' || view === 'trust' ? active.security : active.failure}</dd>
             <dt>BOUNDARY</dt>
             <dd>{active.id === 'portfolio' ? 'Static shell / GitHub Pages' : 'Independent browser application'}</dd>
             <dt>PROVENANCE</dt>
