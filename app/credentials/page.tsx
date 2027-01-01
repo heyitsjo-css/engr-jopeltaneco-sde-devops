@@ -26,6 +26,14 @@ export default function CredentialsPage() {
         <p className="section-label">CERTIFICATIONS AND TRAINING</p>
         <p>Certification details are presented only as recorded in the résumé. Courses and additional training remain distinct from certifications.</p>
       </section>
+      <section className="credential-detail">
+        <p className="section-label">SOURCE DOCUMENT</p>
+        <p>
+          <a className="document-link" href="/engr-jopeltaneco-sde-devops/docs/Engr_Jopel_Taneco_Resume_2026_SDE.pdf" target="_blank" rel="noreferrer">View the resume PDF ↗</a>
+          {' '}·{' '}
+          <a className="document-link" href="/engr-jopeltaneco-sde-devops/docs/ProjectAndWorks_Jopel_Taneco.pdf" target="_blank" rel="noreferrer">View the project and works PDF ↗</a>
+        </p>
+      </section>
       <Link className="back-link" href="/earlier-work">Earlier academic engineering work →</Link>
     </main>
   );

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { allProjects } from '../../content';
 
+const appBase = '/engr-jopeltaneco-sde-devops';
+
 export function generateStaticParams() {
   return allProjects.map(({ slug }) => ({ slug }));
 }
@@ -42,8 +44,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="source-evidence">
         <p className="section-label">SOURCE ARTIFACTS</p>
         <p>
-          Primary evidence: <b>ProjectAndWorks_Jopel_Taneco.pdf</b> and <b>Engr_Jopel_Taneco_Resume_2026_SDE.pdf</b>.
-          Internal employer source and confidential screenshots are intentionally not published. Representative screenshots are labelled as mock-ups; deployed public frontends are linked through the Engineering Workbench.
+          Primary evidence: <a href={`${appBase}/docs/ProjectAndWorks_Jopel_Taneco.pdf`} target="_blank" rel="noreferrer"><b>ProjectAndWorks_Jopel_Taneco.pdf</b></a> and <a href={`${appBase}/docs/Engr_Jopel_Taneco_Resume_2026_SDE.pdf`} target="_blank" rel="noreferrer"><b>Engr_Jopel_Taneco_Resume_2026_SDE.pdf</b></a>.
+          The documents are published because the project record contains anonymized employer work and synthetic or mock-up examples. Private employer source, credentials, customer data, and internal identifiers are not included.
         </p>
         <Link href="/walkthroughs">Explore implementation walkthroughs ↗</Link>
       </section>
